@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 
 import { ForestAudio } from "@/components/ui/ForestAudio";
 import { Menu } from "@/components/ui/Menu";
+import { MobileDesktopNote } from "@/components/ui/MobileDesktopNote";
 import { DeerCrossing } from "@/components/ui/DeerCrossing";
 import { GlobalEffects } from "@/components/ui/GlobalEffects";
 import { JetBrains_Mono, Newsreader, Syne } from "next/font/google";
@@ -23,7 +24,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <DeerCrossing/>
       <ForestAudio/>
       <Menu/>
-      <p className="mobile-desktop-note">For the best experience, open Raidor on a laptop or desktop.</p>
+      <MobileDesktopNote/>
       <main id="main">{children}</main>
     </body>
   </html>;
