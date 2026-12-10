@@ -1,0 +1,54 @@
+---
+title: "The missing two hours"
+slug: "the-missing-two-hours"
+date: 2026-12-10
+summary: "A worker seems to finish before the gateway accepts its job. Put both clocks on one timeline and see exactly what the logs can prove."
+tags: ["observability", "logs", "python"]
+category: "lab"
+difficulty: "easy"
+scope: "Two synthetic log records"
+outcome: "Reconcile the recorded times and identify the remaining uncertainty"
+---
+
+A support ticket says job A17 finished two hours before it arrived. Below is the entire evidence bundle for this worked example. Both lines refer to the same synthetic job. Before reading on, pick the field you would check first.
+
+```text
+gateway  job=A17  accepted  2026-12-10T11:00:00+02:00
+worker   job=A17  finished  2026-12-10T09:00:03+00:00
+```
+
+<ClockExhibit/>
+
+## Put the clocks on one page
+
+Start with the suffix. The gateway clock displays two hours ahead of UTC. Subtracting that offset puts acceptance at 09:00:00 UTC. The worker already uses UTC. Keep the original strings alongside the conversion so a second reader can reconstruct it.
+
+| Event | As recorded | UTC |
+| --- | --- | --- |
+| Accepted | 11:00:00 +02:00 | 09:00:00 |
+| Finished | 09:00:03 +00:00 | 09:00:03 |
+
+Sorting the original strings would place the worker first. Sorting parsed instants places it second. Try this in Python 3.8 or later. No packages or network connection are required.
+
+```python
+from datetime import datetime, timezone
+
+accepted = datetime.fromisoformat("2026-12-10T11:00:00+02:00")
+finished = datetime.fromisoformat("2026-12-10T09:00:03+00:00")
+
+for stamp in (accepted, finished):
+    print(stamp.astimezone(timezone.utc).isoformat())
+print((finished - accepted).total_seconds())
+```
+
+The final line prints `3.0`. It measures the difference between two recorded instants. The interval can include queuing and transport as well as work inside the process.
+
+## How much confidence fits in three seconds?
+
+Suppose the gateway and worker clocks were each accurate to within one second when they wrote these lines. One clock could be fast while the other was slow. Under that assumption the interval could be as short as one second or as long as five. The two records alone supply no accuracy bound. To make a latency claim, collect clock-health evidence for that window or measure elapsed time on one machine.
+
+Try removing the gateway offset in the example. Python will reject the subtraction between an offset-aware and an offset-naive value. Preserve that missing information when ingesting logs. Silently choosing the analyst's local timezone can make the report change when someone runs it on another laptop. [Python datetime documentation](https://docs.python.org/3/library/datetime.html#aware-and-naive-objects)
+
+## Close the ticket
+
+A defensible ticket update would read: “Both records identify A17. In UTC the worker records completion three seconds after gateway acceptance. Neither record measures worker execution time.” That last sentence makes the follow-up concrete. [Measure the worker interval with a second clock](/writeups/one-job-two-clocks).

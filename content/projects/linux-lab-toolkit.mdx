@@ -1,29 +1,17 @@
 ---
 title: "Linux Lab Toolkit"
-summary: "Small scripts and checklists for repeatable Linux host enumeration."
-stack: ["Python", "Bash", "Linux"]
+summary: "A design notebook for comparing a service's intended permissions with its running state."
+stack: ["Linux", "Documentation"]
 links: []
-status: "SAMPLE — EDIT ME"
-cover: ""
+status: "Design note"
 ---
 
-> **SAMPLE PROJECT OUTLINE — EDIT ME:** Add the scripts and results you have actually built before presenting this as a finished tool.
+## The comparison to preserve
 
-## Goal
+Record the service name, observation time, running identity, and the reason each required permission exists. A package configuration and the running process can disagree after an update if the service has yet to restart.
 
-Collect small, read-only helpers for documenting Linux lab environments consistently. The project should explain what each check reports and avoid changing the host during inventory.
+## Acceptance criterion
 
-## Suggested modules
+A reviewer should be able to open two inventories and explain which differences followed a deployment. Include the boot or deployment identifier beside each capture. A missing observation should stay explicitly unknown.
 
-- Host and kernel summary.
-- User, group, and service inventory.
-- File capability and permission review.
-- A Markdown report that records command output with timestamps.
-
-## Design notes
-
-Keep each check independent so a user can run only the section they need. Make errors visible, label commands that require elevated access, and avoid copying secrets from environment variables or configuration files into generated reports.
-
-## To complete
-
-Add the actual source files, example output from a disposable lab machine, supported distributions, and a short usage guide. Link the repository or release after the project is ready.
+The [Linux capabilities field note](/writeups/notes-on-linux-capabilities) describes the evidence this proposed toolkit would organize.

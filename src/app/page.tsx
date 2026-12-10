@@ -1,11 +1,39 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { Treeline } from "@/components/ui/Treeline";
 import { Figure } from "@/components/figure/Figure";
 import { SurpriseMe } from "@/components/writeups/SurpriseMe";
-import { posts, formatDate } from "@/lib/posts";
+import { ClockExhibit } from "@/components/writeups/ClockExhibit";
+import { featuredCases } from "@/config/featured";
+import { PopulationLens, RecoveryReplay } from "@/components/writeups/EvidenceExhibits";
+import { posts, getPost, readingTime } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
-import { headers } from "next/headers";
+
 export default async function Home() {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const featured = getPost(requestHeaders.get("x-raider-feature") ?? featuredCases[0]);
+  const notes = posts.filter(post => !post.tags.includes("sample") && post !== featured);
   const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: siteConfig.name, url: siteConfig.url, description: siteConfig.tagline };
-  return <><script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}/><section className="hero"><div className="hero-content"><Figure/><h1>{siteConfig.name}</h1><p className="hero-tagline">{siteConfig.tagline}</p><div className="hero-links"><Link href="/writeups" prefetch={false}>Read write-ups</Link><Link href="/about" prefetch={false}>About</Link><SurpriseMe slugs={posts.map((post) => post.slug)}/></div></div></section><section className="section"><div className="section-head"><h2>Latest write-ups</h2><Link href="/writeups" prefetch={false}>All write-ups →</Link></div><div className="post-list">{posts.slice(0,6).map((post) => <article className="post-row" key={post.slug}><time dateTime={post.date}>{formatDate(post.date)}</time><div><h2><Link href={`/writeups/${post.slug}`} prefetch={false}>{post.title}</Link></h2><p>{post.summary}</p><div className="post-tags">{post.tags.map((tag) => <Link key={tag} href={`/writeups?tag=${tag}`} prefetch={false}>{tag}</Link>)}</div></div><span className="row-mark" aria-hidden="true">↗</span></article>)}</div></section><section className="section"><div className="section-head"><h2>A little about this space</h2><Link href="/about" prefetch={false}>More about me →</Link></div><p className="intro-copy">A collection of technical write-ups, lab notes, and things learned while exploring security. Written to make the next investigation a little easier.</p></section></>;
+
+  return <>
+    <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}/>
+    <section className="dispatch">
+      <header className="dispatch-mast"><Figure/><div><h1>{siteConfig.name}</h1><p>{siteConfig.role}</p></div><Treeline/></header>
+      {featured && <div className="dispatch-lead">
+        <div><p className="dispatch-label">Featured investigation</p>
+          <h2><Link href={`/writeups/${featured.slug}`}>{featured.title}</Link></h2>
+          <p>{featured.summary}</p>
+          <Link className="dispatch-cta" href={`/writeups/${featured.slug}`}>Read the case file →</Link>
+        </div>
+        {featured.slug === "the-backup-that-passed" ? <RecoveryReplay/> : featured.slug === "the-missing-two-hours" ? <ClockExhibit/> : <PopulationLens/>}
+      </div>}
+      <div className="section-head"><h2>Field notes</h2><Link href="/writeups">Full archive →</Link></div>
+      <div className="dispatch-notes">{notes.slice(0, 4).map(post => <article key={post.slug}>
+        <small>{post.category} · {readingTime(post)} min read</small>
+        <h3><Link href={`/writeups/${post.slug}`}>{post.title}</Link></h3><p>{post.summary}</p>
+      </article>)}</div>
+      <nav className="dispatch-links" aria-label="Explore Raider"><Link href="/playbooks">Incident playbooks</Link><Link href="/writeups?tag=sample">Lab templates</Link><Link href="/projects/ctf-field-notes">Inside the notebook</Link><Link href="/about">About Raider</Link><SurpriseMe slugs={posts.map(post => post.slug)}/></nav>
+    </section>
+  </>;
 }

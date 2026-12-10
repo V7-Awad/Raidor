@@ -1,9 +1,11 @@
+import { Treeline } from "@/components/ui/Treeline";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import projects from "@/generated/projects.json";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
@@ -24,9 +26,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   const source = await readFile(path.join(process.cwd(), "content", "projects", `${slug}.mdx`), "utf8");
-  const { content } = await compileMDX({ source, options: { parseFrontmatter: true } });
+  const { content } = await compileMDX({ source, options: { parseFrontmatter: true, mdxOptions: { remarkPlugins: [remarkGfm] } } });
 
-  return <div className="page-shell project-detail">
+  return <><div className="page-shell project-detail">
     <Link className="back-link" href="/projects" prefetch={false}>← All projects</Link>
     <p className="lost-signal">PROJECT FILE // {slug.toUpperCase()}</p>
     <h1>{project.title}</h1>
@@ -39,5 +41,5 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {project.links.map((url) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">Open resource ↗</a>)}
     </nav>}
     <article className="project-notes">{content}</article>
-  </div>;
+  </div><Treeline/></>;
 }

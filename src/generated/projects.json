@@ -1,54 +1,47 @@
 [
   {
     "title": "CTF Field Notes",
-    "summary": "A searchable notebook of practical techniques, payload behavior, and challenge write-ups.",
+    "summary": "Inside the publishing notebook. Follow a timestamp investigation from a Markdown heading to a searchable case file.",
     "stack": [
       "Next.js",
       "TypeScript",
       "MDX"
     ],
     "links": [],
-    "status": "ongoing",
-    "cover": "",
+    "status": "Live",
     "slug": "ctf-field-notes"
   },
   {
-    "title": "Header Lantern — Sample Project",
-    "summary": "Placeholder concept for a small report that reviews defensive HTTP headers on an authorized site. Replace this text with the real scope and current state.",
+    "title": "Header Lantern",
+    "summary": "Design notes for a compact HTTP response-header review sheet.",
     "stack": [
-      "TypeScript",
-      "Node.js",
-      "Security headers"
+      "HTTP",
+      "Documentation"
     ],
     "links": [],
-    "status": "SAMPLE — EDIT ME",
-    "cover": "",
+    "status": "Design note",
     "slug": "header-lantern"
   },
   {
     "title": "Linux Lab Toolkit",
-    "summary": "Small scripts and checklists for repeatable Linux host enumeration.",
+    "summary": "A design notebook for comparing a service's intended permissions with its running state.",
     "stack": [
-      "Python",
-      "Bash",
-      "Linux"
+      "Linux",
+      "Documentation"
     ],
     "links": [],
-    "status": "SAMPLE — EDIT ME",
-    "cover": "",
+    "status": "Design note",
     "slug": "linux-lab-toolkit"
   },
   {
-    "title": "Pocket Lab Journal — Sample Project",
-    "summary": "Placeholder concept for organizing lab observations, commands, and remediation notes. Replace it with a project you have actually built.",
+    "title": "Pocket Lab Journal",
+    "summary": "A notebook design for separating an observation from the conclusion it supports.",
     "stack": [
-      "Next.js",
       "MDX",
-      "SQLite"
+      "Documentation"
     ],
     "links": [],
-    "status": "SAMPLE — EDIT ME",
-    "cover": "",
+    "status": "Design note",
     "slug": "pocket-lab-journal"
   }
 ]

@@ -13,14 +13,14 @@ export function GlobalEffects() {
         setProgress(Math.min(94, Math.round((elapsed / duration) * 94)));
       }, 100);
       let finish: number | undefined;
-      let complete: number | undefined;
+
       const hide = () => {
         window.clearInterval(interval);
-        if (complete) window.clearTimeout(complete);
+
         if (finish) window.clearTimeout(finish);
         setShow(false);
       };
-      complete = window.setTimeout(() => {
+      const complete = window.setTimeout(() => {
         window.clearInterval(interval);
         setProgress(100);
         finish = window.setTimeout(hide, 600);

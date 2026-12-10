@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
 import Fuse from "fuse.js";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { formatDate, posts } from "@/lib/posts";
+import { formatDate, posts, readingTime } from "@/lib/posts";
 
 const categories = ["ctf", "lab", "research", "note"] as const;
 const difficulties = ["easy", "medium", "hard"] as const;
@@ -61,6 +61,7 @@ export function Archive() {
     <label className="search-label" htmlFor="search">Search write-ups <kbd>/</kbd></label>
     <input ref={searchRef} id="search" className="search" value={filters.q} placeholder="Title, summary, or tag…" onChange={(event) => update({ q: event.target.value })}/>
 
+    <details><summary>Filters ({[filters.category, filters.difficulty, filters.tag].filter(Boolean).length} active)</summary>
     <div className="archive-filter-group" aria-label="Filter by type">
       <span className="archive-filter-label">TYPE</span>
       <div className="tag-row"><button className={!filters.category ? "tag active" : "tag"} onClick={() => update({ category: "" })}>All ({posts.length})</button>
@@ -82,10 +83,11 @@ export function Archive() {
       </div>
     </div>
 
-    <p className="result-count">{shown.length} write-ups shown</p>
+    </details>
+    <p className="result-count" aria-live="polite">{shown.length} write-ups shown</p>
     {shown.length ? <div className="post-list">{shown.map((post) => <article className="post-row" key={post.slug}>
       <time dateTime={post.date}>{formatDate(post.date)}</time><div>
-        <h2><Link href={`/writeups/${post.slug}`} prefetch={false}>{post.title}</Link></h2><p>{post.summary}</p>
+        <h2><Link href={`/writeups/${post.slug}`} prefetch={false}>{post.title}</Link></h2><p>{post.summary}</p><p>{readingTime(post)} min read{post.difficulty && ` · ${post.difficulty}`}</p>
         <div className="post-tags">{post.tags.map((tag) => <button key={tag} onClick={() => update({ tag })}>{tag}</button>)}</div>
       </div><span className="row-mark" aria-hidden="true">↗</span>
     </article>)}</div> : <div className="empty-state"><p>No write-ups match. Clear the filters to see all.</p><button className="text-button" onClick={() => update({ q: "", tag: "", category: "", difficulty: "" })}>Clear filters</button></div>}

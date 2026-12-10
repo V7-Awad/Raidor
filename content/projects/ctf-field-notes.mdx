@@ -1,25 +1,25 @@
 ---
 title: "CTF Field Notes"
-summary: "A searchable notebook of practical techniques, payload behavior, and challenge write-ups."
+summary: "Inside the publishing notebook. Follow a timestamp investigation from a Markdown heading to a searchable case file."
 stack: ["Next.js", "TypeScript", "MDX"]
 links: []
-status: "ongoing"
-cover: ""
+status: "Live"
 ---
 
-This project is the notes collection behind the Raider site. Each article is an MDX file, so a challenge can include readable prose, code blocks, links, and screenshots in one place.
+## From notebook to case file
 
-## What belongs in a note
+Open [The missing two hours](/writeups/the-missing-two-hours) and choose “Close the ticket” in its investigation log. That jump starts with a line in the source file:
 
-- Challenge name, platform, category, and difficulty.
-- The clue that changed the direction of the investigation.
-- A concise sequence of steps, with the reasoning behind them.
-- The final lesson, useful references, and any defensive takeaway.
+```md
+## Close the ticket
+```
 
-## Current structure
+The publishing script reads section names and places them in the article index. When the page renders, its headings receive link targets. The investigation log uses those targets so a reader can go straight from a timestamp table to the conclusion.
 
-Write-ups live under `content/writeups/`. The content builder checks their front matter, creates the archive data, and refreshes the search index. The archive can filter by type, difficulty, and topic, while a write-up page presents a case file and links into its sections.
+## Follow a topic
 
-## Next steps
+Both clock articles carry the tag `observability`. Open the [filtered notebook](/writeups?tag=observability) to see them side by side. The filter lives in the URL, so a colleague opening the link gets the same reading list.
 
-Replace sample posts with completed challenge notes, add links to the original challenge when its rules allow it, and attach screenshots only after removing tokens, flags, and account data that should stay private.
+## Before publication
+
+Each source file has a title, summary, date and slug. The build checks these fields and requires the slug to match the filename. Draft articles stay out of the published index. This keeps search, the reading list and the case files tied to a single set of notes.

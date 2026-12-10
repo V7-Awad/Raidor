@@ -12,7 +12,7 @@ const schema = z.object({
   difficulty: z.enum(["easy", "medium", "hard"]).optional(), cover: z.string().optional(),
   target: z.string().optional(), scope: z.string().optional(), outcome: z.string().optional(), draft: z.boolean().default(false),
 });
-const projectSchema = z.object({ title: z.string().min(1), summary: z.string().min(1), stack: z.array(z.string()), links: z.array(z.string()).default([]), status: z.string().min(1), cover: z.string().optional() });
+const projectSchema = z.object({ title: z.string().min(1), summary: z.string().min(1), stack: z.array(z.string()), links: z.array(z.url({ protocol: /^https?$/ })).default([]), status: z.string().min(1), cover: z.string().optional() });
 const iso = (value) => value instanceof Date ? value.toISOString().slice(0, 10) : value;
 const files = (await readdir(path.join(root, "content/writeups"))).filter((name) => name.endsWith(".mdx"));
 const posts = [];

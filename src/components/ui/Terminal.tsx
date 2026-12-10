@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { siteConfig } from "@/config/site";
 import { useRouter } from "next/navigation";
 
 const helpText = [
@@ -9,7 +10,7 @@ const helpText = [
   "whoami     about Raider",
   "writeups   open the write-up archive",
   "projects   open project files",
-  "contact    open contact details",
+  "playbooks   open field checklists",
   "clear      clear this session",
   "exit       close the terminal",
 ].join("\n");
@@ -58,14 +59,14 @@ export function Terminal() {
       setHistory(["RAIDER FIELD TERMINAL", "Screen cleared. Type help for commands."]);
     } else if (command === "exit") {
       setOpen(false);
-    } else if (["writeups", "projects", "contact"].includes(command)) {
-      router.push(`/${command}`);
+    } else if (["writeups", "projects", "playbooks", "contact"].includes(command)) {
+      router.push(command === "contact" ? "/about#connect" : `/${command}`);
       setOpen(false);
     } else {
       const response = command === "help" || command === "ls"
         ? helpText
         : command === "whoami" || command === "about"
-          ? "Raider\nSecurity research, CTF write-ups, and notes from the edge.\nThis is a site terminal; it does not run system commands."
+          ? `${siteConfig.name} · ${siteConfig.role}\n${siteConfig.tagline}`
           : `command not found: ${entered}\nType help to see available commands.`;
       setHistory((lines) => [...lines, response]);
     }

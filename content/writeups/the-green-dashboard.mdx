@@ -1,0 +1,82 @@
+---
+title: "The green dashboard"
+slug: "the-green-dashboard"
+date: 2026-12-10
+summary: "Forty checkout attempts fail in ten minutes. The dashboard still reads 99.96%. Rebuild the metric from its ledger and decide which claim deserves to wake someone up."
+category: "research"
+difficulty: "medium"
+tags: ["observability", "reliability", "metrics"]
+scope: "Synthetic gateway ledger, one ten-minute window"
+outcome: "Define and verify a customer-facing availability indicator"
+---
+
+At 09:10 the person handling support has a short list of receipts that never appeared. The person holding the pager has a green graph. Both are looking at the same ten minutes. The graph says 99.96% success, comfortably above the team's fictional 99.9% target. One customer says they pressed the button three times. Should the incident lead trust the graph, count the complaints, or ask for another ten minutes of data?
+
+This investigation uses a synthetic checkout service with a deliberately small ledger. It contains enough evidence to reconcile the first two observations. It also leaves several questions open. Work through the numbers before reading the proposed incident update. The interesting mistake happens before anyone divides two numbers.
+
+## Open the ledger
+
+The gateway assigned every request in this window exactly one route class and one terminal outcome. A successful checkout response means the gateway returned the application's success response. A successful probe means an internal checker received its expected reply. The table covers requests accepted by this gateway between 09:00 inclusive and 09:10 exclusive. It contains no browser telemetry.
+
+| Route class | Success | Failure | Total |
+| --- | ---: | ---: | ---: |
+| Internal readiness probe | 99,900 | 0 | 99,900 |
+| Customer checkout | 60 | 40 | 100 |
+| All accepted requests | 99,960 | 40 | 100,000 |
+
+Start with two accounting checks. Each row should balance horizontally. The class totals should add up to the gateway's accepted-request count for the same window. A duplicate export can produce perfectly reasonable percentages while doubling every number, so a successful balance check still needs an independent ingress count in a real incident. Here the single gateway ledger is the stipulated population.
+
+## Change one input
+
+Use the control to change the number of successful probes included in the calculation. The forty failed checkout attempts stay in every view. Before moving the slider, predict which direction the headline success rate will move. Then try to make it pass 99.9% without recovering a single checkout.
+
+<PopulationLens/>
+
+With all probes included, forty failures out of 100,000 requests produce a failure fraction of 0.0004. Multiply by one hundred to express it as 0.04%. Looking at checkout alone, the same forty failures represent 40% of accepted attempts. This is a change of population. A graph titled “gateway response success” could accurately report the first number. A support engineer using it to answer “can people check out?” would be answering a different question.
+
+You can find the exact point at which the headline crosses the target. A 99.9% target permits one failure per thousand observations. Forty failures therefore need at least 40,000 total observations to meet the target. Since one hundred checkout attempts already exist, the threshold is 39,900 successful probes. That threshold is a property of the denominator. The application never received a fix.
+
+## Reconstruct the graph independently
+
+A useful second calculation starts from counts. Averaging the two displayed percentages gives 80%: one route is at 100%, the other at 60%. That assigns the same weight to each route. The gateway's traffic-weighted calculation assigns nearly all the weight to the probes. The customer-facing calculation includes only checkout attempts. Each aggregation answers a distinct question; write its population next to the answer so the reader can reconstruct it.
+
+Run the following with Python 3. The integer comparison implements the target directly, avoiding decisions based on a rounded label.
+
+```python
+checkout_ok, checkout_failed = 60, 40
+for probes in (0, 39_899, 39_900, 99_900):
+    good = checkout_ok + probes
+    total = good + checkout_failed
+    meets_target = good * 1000 >= total * 999
+    print(probes, f"{100 * good / total:.5f}%", meets_target)
+```
+
+Compare the two middle rows. At 39,899 probes the displayed rate can round to the target even though the integer comparison returns false. If the dashboard paints its badge from rounded text and the alert evaluates raw counts, the operator can get a green badge and a page from exactly the same data. Store counts, evaluate the threshold, then format the display. Near a boundary, show the numerator and denominator in the tooltip.
+
+## Follow a retry
+
+The support message mentioned three clicks. The ledger counts attempts, so those clicks could contribute three failures to the forty. It could also include a gateway retry the customer never saw. Without a stable operation identifier, the number of distinct failed purchases cannot be inferred from the aggregate table. Even the sixty success responses tell us nothing conclusive about whether sixty receipts were delivered.
+
+For an operation-level indicator, assign a durable operation ID at the point where the product accepts the checkout intent. Define the success event in terms the customer would recognize, such as an order confirmation becoming available within a stated deadline. Reconcile starts with terminal events after the deadline has passed. An operation that starts one second before the reporting window closes needs time to finish. Classifying every open operation as failed at that boundary creates an artificial spike at the end of each reporting interval.
+
+There is a practical trade-off here. The gateway measure arrives quickly and is easy to count. The completed-operation measure reflects the customer journey more closely and takes longer to settle. An incident responder can use both if each panel names its boundary and records the time its data became complete. Google's SLO workbook discusses choosing a meaningful good-event numerator and valid-event denominator. [Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+
+## Test the explanation against alternatives
+
+Could a collection outage have hidden failures? In a live investigation, compare the count of emitted outcomes with the ingress counter and check collector lag for the interval. A missing shard can make a healthy service look quiet. Record missing coverage separately. Assigning a success outcome to absent data converts a telemetry incident into a product claim that nobody measured.
+
+Could a single customer account for every failure? Possibly. Grouping by operation ID would address retries, while grouping by a suitably protected tenant identifier would address concentration. Those are different dimensions. Keep high-cardinality identifiers in a controlled event store and aggregate only the dimensions you need for the dashboard. The synthetic ledger cannot identify a region, deployment or root cause. The next evidence request should follow the question the incident team needs to answer.
+
+Could the checks still be useful? Absolutely. A successful readiness probe narrows the investigation: some request path continued to respond. If checkout depends on a downstream order store and the probe only checks the gateway process, both outcomes can occur at once. Read the probe definition before claiming its success establishes downstream health.
+
+## Write the replacement panel
+
+Give the panel a literal title: **Checkout success per accepted attempt**. Put the time window and the data-completeness watermark beside it. Show successful, failed and total counts together. Agree in advance how to classify cancellations, malformed requests, timeouts and unfinished work. Give a zero-attempt interval its own “no observations” state. Reporting 100% in a window with no attempts makes a silent failure particularly hard to recognize.
+
+Evaluate the revised panel on three small fixtures before relying on it. A quiet window with only successful probes should show no checkout observations. A window with one success and one failure should show 50%, whatever the probe volume. A window with a late completion should follow the documented revision rule. Save the expected counts with these fixtures so a future route rename cannot silently change the population.
+
+## Hand the incident over
+
+A concise handoff for this window would say: “From 09:00 to 09:10, the gateway recorded forty failures in one hundred accepted checkout attempts. Internal probes account for 99,900 additional successes in the fleet graph. Unique affected purchases and the downstream cause are under investigation.” That gives the next responder a time range, an impact measure, and a specific gap to close.
+
+The durable change is to preserve the meaning of the denominator when the system evolves. A new health checker should be able to double its frequency without changing a customer checkout indicator. Make that an executable test. It is a much cheaper way to discover the mistake than waiting for the next forty failures.

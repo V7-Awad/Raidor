@@ -1,0 +1,49 @@
+---
+title: "One job, two clocks"
+slug: "one-job-two-clocks"
+date: 2026-12-09
+summary: "A job reports a negative duration. Use paired wall-clock and monotonic readings to recover the worker interval and choose better log fields."
+tags: ["observability", "logs", "python"]
+category: "note"
+difficulty: "medium"
+scope: "One synthetic worker process"
+outcome: "Separate the event timestamp from elapsed time"
+---
+
+A retry dashboard reports a job duration of minus 250 milliseconds. Clamping that value to zero would make the chart tidier. It would also tell the next reader that the job finished instantly. Follow one fictional job through a clock adjustment before deciding what to record.
+
+## Read the two instruments
+
+Both readings below come from the same worker process. The middle of the job includes a wall-clock correction. The monotonic counter has an arbitrary starting point.
+
+| Boundary | UTC wall clock | Monotonic counter (ms) |
+| --- | --- | --- |
+| Enter worker | 12:00:00.500 | 8000 |
+| Leave worker | 12:00:00.250 | 8750 |
+
+The wall clock moves backwards by 250 ms. The counter advances by 750 ms. Together the readings are consistent with a one-second backward correction during the job. The counter measures elapsed time, including time the process spent waiting. CPU consumption is a different measurement.
+
+## Choose the boundary in code
+
+Run this standalone Python 3.7+ example. The sleep stands in for a blocking operation. The printed duration depends on scheduling, so keep the actual result rather than rounding it to the requested delay.
+
+```python
+from datetime import datetime, timezone
+from time import monotonic_ns, sleep
+
+accepted_at = datetime.now(timezone.utc)
+start = monotonic_ns()
+sleep(0.05)
+elapsed_ns = monotonic_ns() - start
+
+print("accepted_at", accepted_at.isoformat())
+print("worker_ms", elapsed_ns / 1_000_000)
+```
+
+Capture both counter values around the operation you intend to measure. Moving the first read below the blocking call changes the meaning of the metric while leaving its name intact. A monotonic clock supports interval measurement even when the system's wall clock changes. Its reference point is unspecified. [Python clock documentation](https://docs.python.org/3/library/time.html#time.monotonic)
+
+## Follow the job across a queue
+
+Imagine a 750 ms worker interval beside a three-second gateway-to-completion interval. The difference is 2.25 seconds on paper. Calling that difference “queue time” would require extra evidence: clock accuracy at both hosts, matching job attempts, and timestamps at enqueue and dequeue. Retries can reuse a job ID. Record an attempt ID as well when you need to distinguish them.
+
+Keep a UTC timestamp for finding the event, an attempt ID for joining records, and a locally measured duration with an explicit unit. That gives a future reader three separate questions they can actually answer: when, which attempt, and how long inside this boundary. [Reconcile the gateway and worker timestamps](/writeups/the-missing-two-hours).

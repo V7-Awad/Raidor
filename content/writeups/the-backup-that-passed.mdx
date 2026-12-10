@@ -1,0 +1,98 @@
+---
+title: "The backup that passed"
+slug: "the-backup-that-passed"
+date: 2026-12-10
+summary: "Every checksum matches. The restored ledger opens cleanly. A receipt is still missing. Walk a recovery drill from archive bytes to a business-level acceptance test."
+category: "lab"
+difficulty: "medium"
+tags: ["recovery", "sqlite", "integrity"]
+scope: "Synthetic receipt ledger restored in memory"
+outcome: "Separate transport integrity, database consistency and recovery-point coverage"
+---
+
+At 10:30 the recovery coordinator opens a restored receipt service and searches for receipt 813. The application returns an empty result. The archive verifier reports success. The database administrator has a second green result from a structural check. The last line in the backup job log says “completed at 10:08.” The receipt was acknowledged at 10:06. On first reading, all three facts seem to point toward corrupted data.
+
+This is a tabletop exercise with an executable fixture. Its evidence consists of a snapshot manifest, a restored SQLite ledger and a separate list of acknowledged receipts. All amounts use integer cents. The service has one writer, receipts are immutable, and acknowledgement follows commit. These assumptions are narrow on purpose. Later we will change one of them and see which conclusion breaks.
+
+## Take custody of four facts
+
+| Time in UTC | Observation | Source |
+| --- | --- | --- |
+| 10:00 | Snapshot cut after ledger sequence 812 | Snapshot manifest |
+| 10:06 | Receipt 813 acknowledged for 2,500 cents | Independent receipt journal |
+| 10:08 | Archive transfer completed | Backup job log |
+| 10:10 | Primary became unavailable | Incident record |
+
+All four events occurred on the same exercise date. “Cut” means the point in the source ledger represented by the snapshot. Transfer completion means that the archive finished moving. A file can finish moving minutes after its contents were selected. Keep both timestamps on the drill sheet. Renaming the transfer timestamp “backup time” discards exactly the distinction the coordinator needs.
+
+The restore is available for examination at 10:30. That timestamp measures another boundary. With loss of service at 10:10, twenty minutes have elapsed to this inspection point. A recovery-time objective for customer service usually needs an explicit service-ready event. Opening a database file may happen well before the application accepts a successful checkout. The exercise supplies no such service-ready event.
+
+## Advance the acceptance test
+
+Reveal the checks in order. After each one, ask whether you would be comfortable telling a customer that receipt 813 is available. Each observation removes one explanation; the final comparison tests a promise made outside the backup system.
+
+<RecoveryReplay/>
+
+A matching digest establishes byte equality to the reference used for the check, subject to the assumptions of the digest and the reference. If the expected digest arrived alongside damaged or substituted data from the same untrusted source, that check would be much weaker. Here the reference manifest is held separately and treated as trusted. It still describes the archive selected at 10:00. Perfectly preserving those bytes cannot add a transaction committed six minutes later.
+
+## Reproduce the missing receipt
+
+The following Python program builds a tiny source ledger, copies a consistent snapshot into a separate in-memory database, commits one more receipt to the source, then compares the restored rows with independent acknowledgements. It touches no existing files. The first two receipts stand in for the tail of a larger sequence. Using an in-memory snapshot keeps the example small; a production drill must exercise the actual storage, transfer and restore path as well.
+
+```python
+import sqlite3
+
+source = sqlite3.connect(":memory:")
+restored = sqlite3.connect(":memory:")
+with source:
+    source.execute("CREATE TABLE receipt (seq INTEGER PRIMARY KEY, cents INTEGER)")
+    source.executemany("INSERT INTO receipt VALUES (?, ?)", [(811, 900), (812, 1600)])
+
+source.backup(restored)
+with source:
+    source.execute("INSERT INTO receipt VALUES (?, ?)", (813, 2500))
+
+acknowledged = {811: 900, 812: 1600, 813: 2500}
+actual = dict(restored.execute("SELECT seq, cents FROM receipt"))
+missing = sorted(acknowledged.keys() - actual.keys())
+changed = sorted(seq for seq in actual.keys() & acknowledged.keys()
+                 if actual[seq] != acknowledged[seq])
+
+print("structure", restored.execute("PRAGMA integrity_check").fetchone()[0])
+print("missing", missing, "changed", changed)
+print("unreconciled cents", sum(acknowledged[seq] for seq in missing))
+source.close()
+restored.close()
+```
+
+The expected output is a structural result of `ok`, a missing list containing 813, an empty changed list and 2,500 unreconciled cents. Use the receipt keys before comparing totals. Two errors of equal value and opposite sign can cancel out in a sum. A missing 2,500-cent receipt also has a very different remedy from a present receipt whose stored amount is wrong. A reconciliation report should preserve that distinction.
+
+The exercise uses SQLite's backup interface to copy a database. SQLite documents how the online backup API obtains a consistent snapshot. Its integrity-check documentation describes checks on database structure and certain constraints. In particular, foreign-key verification has a separate pragma. Neither operation knows which receipts the business promised to retain. [SQLite backup API](https://www.sqlite.org/backup.html) · [SQLite integrity checks](https://www.sqlite.org/pragma.html#pragma_integrity_check)
+
+## Measure the gap the customer cares about
+
+Suppose the service has agreed to a five-minute recovery-point objective. At 10:10, a snapshot cut at 10:00 leaves a ten-minute interval outside its coverage. Receipt 813 gives one concrete example of acknowledged work in that interval. The age of the archive at transfer completion would appear to be only two minutes if someone treated 10:08 as the cut time. That calculation would produce a pass from the same evidence that actually describes a missed objective.
+
+The exposure window and the observed loss are separate quantities. A ten-minute uncovered window could contain zero receipts or thousands. The independent journal in the fixture contains one receipt after the cut. In a production drill, first establish how complete that journal is. If it samples traffic or shares the failed database's retention policy, it can provide examples of omissions while offering a weak upper bound on their number. Record how the journal was obtained and which event types it covers.
+
+A sequence number is a convenient join key here because this exercise has one writer and immutable events. In a partitioned service, sequence 813 on one shard can coexist with sequence 813 on another. A single global maximum can hide a stale shard. Keep a per-partition checkpoint and compare receipts with their partition as part of the key. If a number can be reserved and later abandoned, a sequence gap alone cannot prove that a customer ever received an acknowledgement.
+
+## Challenge the first diagnosis
+
+Try moving the backup call below the insertion of receipt 813. Run the program again. The structural check still passes, while the missing list becomes empty. That is a controlled change to the snapshot boundary. It explains the original discrepancy with fewer assumptions than random byte corruption. The archive transfer can be perfectly reliable in both versions of the exercise.
+
+Now change the amount of receipt 812 in the restored fixture by one cent before extracting its rows. The structure remains readable and the missing-receipt calculation is unchanged, but the changed list names 812. A recovery report that checks only the highest receipt number would miss this error. One that compares only row counts would miss it too. Select invariants tied to the service's commitments: a stable receipt key, the promised amount, currency, and any status the customer was told had become final.
+
+Consider a final counterexample. Imagine the service sends acknowledgement before the database commit succeeds. An absent receipt could then indicate a source-side commitment failure even if the backup perfectly covers its advertised cut. The journal-to-restore difference would still be real. The diagnosis would require fresh evidence from the source commit boundary. Write assumptions beside every comparison so the next responder can tell when a familiar test no longer supports the familiar explanation.
+
+## Decide what can safely reopen
+
+A real recovery team needs a decision owner and an explicit policy for unresolved receipts. Keep outbound notifications and payment side effects isolated during a drill so a replayed operation cannot send a second customer receipt. Recovery acceptance can exercise a read-only copy first, then a designated test transaction inside an isolated environment. Capture what the application shows, the durable record it created, and the boundary at which it becomes visible to a subsequent read.
+
+If an approved later checkpoint exists, compare its sequence coverage with the independent journal and review its provenance. If the archive is the latest available material, write down the unresolved records and assign reconciliation ownership. Manually inserting rows from a receipt email may restore a search result while leaving accounting entries, inventory or idempotency records inconsistent. The fixture contains one table; the actual recovery decision needs the full transaction boundary.
+
+## Close the drill with evidence
+
+The handoff can fit in three sentences. “The archive matches the trusted manifest for the 10:00 snapshot, and the restored ledger passes its structural check. Receipt 813 for 2,500 cents appears in the acknowledgement journal at 10:06 and is absent from the restore. At the 10:10 outage the available snapshot was ten minutes old, exceeding the five-minute recovery-point objective.”
+
+Attach the manifest identifier, the cut sequence, the independent journal window and the reconciliation result. Name the next drill's acceptance condition in advance: restore into isolation, verify the chosen checkpoint against recent acknowledgements, and measure time through an application-level success. That condition can fail even on a day when every archive transfer is green. It is the failure a recovery rehearsal exists to find.

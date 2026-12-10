@@ -9,9 +9,12 @@ export function ReaderMode() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY) === "on";
-    setEnabled(saved);
+    const frame = requestAnimationFrame(() => setEnabled(saved));
     document.documentElement.classList.toggle("reader-mode", saved);
-    return () => document.documentElement.classList.remove("reader-mode");
+    return () => {
+      cancelAnimationFrame(frame);
+      document.documentElement.classList.remove("reader-mode");
+    };
   }, []);
 
   function toggle() {

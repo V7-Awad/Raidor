@@ -1,19 +1,20 @@
 ---
-title: "Header Lantern — Sample Project"
-summary: "Placeholder concept for a small report that reviews defensive HTTP headers on an authorized site. Replace this text with the real scope and current state."
-stack: ["TypeScript", "Node.js", "Security headers"]
+title: "Header Lantern"
+summary: "Design notes for a compact HTTP response-header review sheet."
+stack: ["HTTP", "Documentation"]
 links: []
-status: "SAMPLE — EDIT ME"
-cover: ""
+status: "Design note"
 ---
 
-**Demo placeholder.** This project description is fictional and is here to customize. Add what the tool actually does, what you built, and a repository or demo link when it exists.
+## The review sheet
 
-## Sample workflow
+Start with a response captured from an application you maintain. Record the route, response status, and capture time. Two routes behind the same hostname can have different cache policies, especially when a CDN serves one and the application serves the other.
 
-1. Paste a response-header capture from a site you own or are authorized to review.
-2. Group the headers by purpose: transport security, content policy, framing, and browser permissions.
-3. Explain which values need review and link to the relevant documentation.
-4. Export a small report with the review date and environment.
+| Route | Intended audience | Question for the owner |
+| --- | --- | --- |
+| Public release notes | Everyone | How long may readers see an older version? |
+| Account export | One signed-in user | Should a stored copy survive this session? |
 
-The concept is intentionally a report helper, not a claim that a live scanner or assessment has been built. Replace this outline with the implementation, sample output, and limits of the real project.
+## Open design question
+
+A useful report needs space for the owner's intent beside each observed value. An automatic score would discard that context. This project is at the worksheet stage. The first implementation milestone is importing a saved header capture and preserving repeated fields.
