@@ -377,7 +377,7 @@
     "outcome": "Restrict browser origins to the approved allowlist",
     "draft": false,
     "body": [
-      "> **SAMPLE CONTENT — EDIT ME:** This is a fictional review template, not a claim that Raider tested a real service.",
+      "> **SAMPLE CONTENT — EDIT ME:** This is a fictional review template, not a claim that Raidor tested a real service.",
       "## What CORS controls",
       "Cross-Origin Resource Sharing tells browsers which web origins may read a response. It is a browser rule, not a replacement for authentication or server-side authorization. A permissive CORS response does not by itself let an unauthenticated caller bypass the API's normal access checks.",
       "Start by writing down the application's intended browser clients: their exact schemes, hostnames, and ports. Development origins such as `http://localhost:3000` should not silently become production allowlist entries.",
@@ -434,7 +434,7 @@
     "outcome": "Tune policies to the app's actual resources",
     "draft": false,
     "body": [
-      "> **SAMPLE CONTENT — EDIT ME:** This is a fictional checklist, not a claim that Raider assessed a real target.",
+      "> **SAMPLE CONTENT — EDIT ME:** This is a fictional checklist, not a claim that Raidor assessed a real target.",
       "## Scope",
       "Use this outline only for a site you own or are explicitly authorized to review. Save the response headers and note the date, environment, and any proxy or CDN in front of the app.",
       "## First pass",
@@ -518,10 +518,10 @@
     "wordCount": 403
   },
   {
-    "title": "JWT key confusion in a small API",
+    "title": "Sample Lab: Reviewing JWT algorithm configuration",
     "slug": "jwt-key-confusion",
     "date": "2026-08-14",
-    "summary": "How an algorithm mismatch turned a harmless token check into account access.",
+    "summary": "A fictional training case about reviewing which algorithms and trusted keys a verifier accepts.",
     "tags": [
       "sample",
       "web",
@@ -540,7 +540,7 @@
       "A JWT is not trusted because it can be decoded. The receiver has to verify its signature using the issuer's expected key and an algorithm that the application has chosen in advance.",
       "This lab focuses on an algorithm-confusion mistake: the verifier treats the token's `alg` header as a command and allows the same key material to be interpreted under more than one algorithm family. In a vulnerable configuration, a public verification key can be used in an unintended way. The core defense is to bind each trusted key to one expected algorithm and reject tokens that do not match it. RFC 8725 recommends explicit algorithm verification and using each key with exactly one algorithm ([section 3.1](https://www.rfc-editor.org/rfc/rfc8725.html#section-3.1)).",
       "<Callout type=\"note\">Always pin the accepted signing algorithm in server configuration.</Callout>",
-      "```ts\nconst verified = verify(token, publicKey, {\n  algorithms: [\"RS256\"],\n  issuer: \"https://issuer.example.test\",\n  audience: \"raider-api\",\n});\n```",
+      "```ts\nconst verified = verify(token, publicKey, {\n  algorithms: [\"RS256\"],\n  issuer: \"https://issuer.example.test\",\n  audience: \"raidor-api\",\n});\n```",
       "The allowlist belongs to trusted server configuration. It must not be expanded or selected from unverified token data.",
       "## Investigation",
       "Start at the code that consumes the token, then follow the complete verification path:",

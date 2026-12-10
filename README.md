@@ -1,4 +1,4 @@
-# Raider
+# Raidor
 
 A monochrome personal site for security write-ups, lab notes, and projects.
 

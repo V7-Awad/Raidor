@@ -40,5 +40,5 @@ for (const file of projectFiles) {
 await import("node:fs/promises").then(({ mkdir }) => mkdir(path.join(root, "src/generated"), { recursive: true }));
 await writeFile(path.join(root, "src/generated/posts.json"), `${JSON.stringify(posts, null, 2)}\n`);
 await writeFile(path.join(root, "src/generated/projects.json"), `${JSON.stringify(projects, null, 2)}\n`);
-await writeFile(path.join(root, "public/search-index.json"), `${JSON.stringify(posts.map(({ title, summary, tags, slug }) => ({ title, summary, tags, slug })))}\n`);
+await writeFile(path.join(root, "public/search-index.json"), `${JSON.stringify(posts.filter(post => !post.tags.includes("sample")).map(({ title, summary, tags, slug }) => ({ title, summary, tags, slug })))}\n`);
 console.log(`Validated ${files.length} write-ups and ${projectFiles.length} projects; published ${posts.length} write-ups (drafts excluded).`);

@@ -10,6 +10,6 @@ export function Canopy() {
       </g>
       <g className="canopy-fruit"><circle cx="175" cy="119" r="4"/><circle cx="438" cy="112" r="3"/><circle cx="740" cy="105" r="4"/></g>
     </svg>
-    <span>RAIDER SIGNAL // FIELD NOTES</span>
+    <span>RAIDOR SIGNAL // FIELD NOTES</span>
   </div>;
 }

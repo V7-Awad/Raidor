@@ -1,4 +1,5 @@
 import { Treeline } from "@/components/ui/Treeline";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readFile } from "node:fs/promises";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  return project ? pageMetadata(`/projects/${project.slug}`, project.title, project.summary) : {};
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

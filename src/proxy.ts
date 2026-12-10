@@ -16,6 +16,11 @@ export function proxy(request: NextRequest) {
     requestHeaders.set("x-raider-feature", selected);
   }
   const response = NextResponse.next({ request: { headers: requestHeaders } }); response.headers.set("Content-Security-Policy", csp);
+  const isDocument = request.headers.get("sec-fetch-dest") === "document"
+    || request.headers.get("accept")?.includes("text/html");
+  if (isDocument && !request.headers.has("rsc") && ["GET", "HEAD"].includes(request.method)) {
+    response.headers.set("Cache-Control", "private, no-cache, max-age=0, must-revalidate");
+  }
   if (selected && request.method === "GET" && !request.headers.has("next-router-prefetch") && !request.headers.has("purpose")) {
     response.cookies.set("raider-feature", selected, { path: "/", sameSite: "lax", httpOnly: true, secure: useHttps });
   }

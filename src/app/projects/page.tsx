@@ -1,8 +1,9 @@
 import { Treeline } from "@/components/ui/Treeline";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import projects from "@/generated/projects.json";
 
-export const metadata = { title: "Projects", description: "Selected security and software projects." };
+export const metadata = pageMetadata("/projects", "Projects", "Selected security and software projects.");
 
 export default function Projects() {
   return <><div className="page-shell">

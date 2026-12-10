@@ -1,8 +1,8 @@
 ---
-title: "JWT key confusion in a small API"
+title: "Sample Lab: Reviewing JWT algorithm configuration"
 slug: "jwt-key-confusion"
 date: 2026-08-14
-summary: "How an algorithm mismatch turned a harmless token check into account access."
+summary: "A fictional training case about reviewing which algorithms and trusted keys a verifier accepts."
 tags: ["sample", "web", "jwt", "api"]
 category: "lab"
 difficulty: "medium"
@@ -26,7 +26,7 @@ This lab focuses on an algorithm-confusion mistake: the verifier treats the toke
 const verified = verify(token, publicKey, {
   algorithms: ["RS256"],
   issuer: "https://issuer.example.test",
-  audience: "raider-api",
+  audience: "raidor-api",
 });
 ```
 

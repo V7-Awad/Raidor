@@ -35,7 +35,7 @@ export function ForestAudio() {
       {rainColumns.map(({ digits, ...style }) => <span key={style.left} style={style}>{digits}</span>)}
     </div>}
     <div className="forest-audio">
-    <audio ref={audio} src="/audio/reading-rain-loop.wav" loop preload="none"
+    <audio ref={audio} src="/audio/reading-rain-loop.mp3" loop preload="none"
       onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
       onError={() => { setPlaying(false); setFailed(true); }}/>
     <button type="button" aria-label="Winter ambience" aria-pressed={playing} onClick={toggle}>

@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "Raider",
-  handle: "Raider",
+  name: "Raidor",
+  handle: "Raidor",
   role: "Security Researcher",
   tagline: "Security research, CTF write-ups, and notes from the edge.",
   url: "https://www.raidor.tech",

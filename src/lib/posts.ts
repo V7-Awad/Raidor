@@ -20,6 +20,8 @@ export type Post = {
 };
 
 export const posts = postData as Post[];
+export const publishedPosts = posts.filter(post => !post.tags.includes("sample"));
+export const templatePosts = posts.filter(post => post.tags.includes("sample"));
 export function getPost(slug: string) { return posts.find((post) => post.slug === slug); }
 export function readingTime(post: Post) { return Math.max(1, Math.ceil(post.wordCount / 220)); }
 export function formatDate(date: string) { return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(`${date}T00:00:00`)); }

@@ -1,17 +1,18 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Figure } from "@/components/figure/Figure";
 import { Treeline } from "@/components/ui/Treeline";
 
-export const metadata = { title: "About", description: `Meet Raider, a ${siteConfig.role} exploring web security, Linux, and the role of AI in evidence-driven investigations.`, alternates: { canonical: "/about" } };
+export const metadata = pageMetadata("/about", "About", `Meet Raidor, a ${siteConfig.role} exploring web security, Linux, and the role of AI in evidence-driven investigations.`);
 
 export default function About() {
   return <div className="page-shell forest-page">
     <header className="author-cover"><div><p className="dispatch-label">{siteConfig.role}</p>
       <h1>{siteConfig.name}</h1><p className="page-lede">Give me two log lines that disagree and I’ll happily lose an afternoon figuring out why.</p>
-    </div><Figure/><Treeline/></header>
+    </div><Figure sizes="(max-width: 700px) 1px, 210px"/><Treeline/></header>
     <section className="field-entry"><h2>The extra question</h2><div>
-      <p>I go by Raider. What drew me to security was a habit I still have when I use software. I click a button, watch a little green tick appear, and wonder which part of the system earned the right to put it there. Did my browser receive a reply? Did a database commit the change? If I close the tab right now, will my work still be there tomorrow?</p>
+      <p>I go by Raidor. What drew me to security was a habit I still have when I use software. I click a button, watch a little green tick appear, and wonder which part of the system earned the right to put it there. Did my browser receive a reply? Did a database commit the change? If I close the tab right now, will my work still be there tomorrow?</p>
       <p>I love how far a small question like that can take me. One minute I’m looking at a screen that says “saved.” A few minutes later I have the browser’s Network panel open, a timestamp scribbled in my notes, and a much more interesting question about what the server actually promised. Web security, Linux, and the engineering behind everyday applications all meet in that little gap.</p>
     </div></section>
     <section className="field-entry"><h2>Learning my tools</h2><div>

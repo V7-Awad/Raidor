@@ -9,7 +9,7 @@ export function CaseBoard({ post }: { post: Post }) {
   return (
     <div className="case-board">
       <div className="case-board-heading">
-        <span>RAIDER // CASE FILE</span>
+        <span>RAIDOR // CASE FILE</span>
         <span className={isSample ? "case-status sample" : "case-status"}>{isSample ? "SAMPLE" : "OPEN NOTES"}</span>
       </div>
       <dl className="case-facts">

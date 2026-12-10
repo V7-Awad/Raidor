@@ -49,7 +49,7 @@ export function RaiderFlight() {
           width={512}
           height={768}
           alt=""
-          unoptimized
+          sizes="(max-width: 1480px) 34px, 190px"
         />
       </div>
     </div>

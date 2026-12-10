@@ -1,11 +1,8 @@
 import { Treeline } from "@/components/ui/Treeline";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Playbooks",
-  description: "Field checklists for validating a recovery point and reconciling incident timelines.",
-  alternates: { canonical: "/playbooks" },
-};
+export const metadata = pageMetadata("/playbooks", "Playbooks", "Field checklists for validating a recovery point and reconciling incident timelines.");
 
 const playbooks = [
   {
