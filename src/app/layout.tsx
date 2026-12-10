@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import { siteConfig } from "@/config/site";
 
@@ -17,4 +16,4 @@ export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" }
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Use the script nonce supplied by the proxy for this request.
   await connection();
-  return <html lang="en" data-scroll-behavior="smooth" className={`${syne.variable} ${newsreader.variable} ${jetbrains.variable}`}><body><a className="skip-link" href="#main">Skip to content</a><GlobalEffects/><DeerCrossing/><ForestAudio/><Menu/><main id="main">{children}</main><footer className="site-footer"><Link className="footer-name" href="/" prefetch={false}>{siteConfig.name}</Link><span>The perimeter ends where the forest begins.</span><nav><a href={siteConfig.socials.x} target="_blank" rel="noopener noreferrer">Follow on X ↗</a></nav><small>© {new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Africa/Cairo" }).format(new Date())} {siteConfig.name}</small></footer></body></html>; }
+  return <html lang="en" data-scroll-behavior="smooth" className={`${syne.variable} ${newsreader.variable} ${jetbrains.variable}`}><body><a className="skip-link" href="#main">Skip to content</a><GlobalEffects/><DeerCrossing/><ForestAudio/><Menu/><main id="main">{children}</main></body></html>; }

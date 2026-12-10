@@ -32,7 +32,7 @@ export function ForestAudio() {
 
   return <>
     {playing && <div className="binary-rain" aria-hidden="true">
-      {rainColumns.map(({ digits, ...style }) => <span key={style.left} style={style}>{digits}</span>)}
+      {rainColumns.map(({ digits, ...style }, index) => <span key={style.left} style={{ ...style, "--rain-rest": `${8 + index * 13 % 78}%` } as React.CSSProperties}>{digits}</span>)}
     </div>}
     <div className="forest-audio">
     <audio ref={audio} src="/audio/reading-rain-loop.mp3" loop preload="none"

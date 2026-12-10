@@ -15,8 +15,6 @@ export function DeerCrossing() {
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
     if (Date.now() - lastCrossing.current < crossingInterval) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     const timer = window.setTimeout(() => {
       if (document.hidden || document.documentElement.classList.contains("reader-mode")) return;
       lastCrossing.current = Date.now();
@@ -25,12 +23,16 @@ export function DeerCrossing() {
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!crossing) return;
+    const timer = window.setTimeout(() => setCrossing(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [crossing]);
+
   if (!crossing) return null;
 
   return <div className="deer-track" aria-hidden="true">
-    <div className="deer-crossing" onAnimationEnd={event => {
-      if (event.target === event.currentTarget) setCrossing(false);
-    }}>
+    <div className="deer-crossing">
       <div className="deer-stride">
         <i className="deer-body"/>
         <i className="deer-leg deer-leg-back"/>
