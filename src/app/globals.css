@@ -297,10 +297,20 @@ html.reader-mode .replay-frame { animation: none; }
   .deer-crossing { margin-inline: auto; animation: none; }
   .deer-stride, .deer-leg { animation: none; }
 }
-@media (max-width: 700px) {
+.mobile-desktop-note { display: none; }
+@media (max-width: 700px), (max-width: 1100px) and (hover: none) and (pointer: coarse) {
   .menu-trigger, .forest-audio { position: absolute; }
-  .binary-rain span { opacity: .42; }
-  .deer-crossing { opacity: .72; }
+  .binary-rain, .deer-track { display: none; }
+  .mobile-desktop-note {
+    display: block;
+    margin: 58px 20px 0;
+    padding: 8px 12px;
+    border: 1px solid #52634b;
+    background: #0c130e;
+    color: #cbd8c2;
+    font: 12px/1.5 var(--font-code);
+  }
+  .mobile-desktop-note + main > :is(.page-shell, .dispatch) { padding-top: 28px; }
 }
 .reader-mode .deer-track { visibility: hidden; }
 

@@ -16,4 +16,15 @@ export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" }
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Use the script nonce supplied by the proxy for this request.
   await connection();
-  return <html lang="en" data-scroll-behavior="smooth" className={`${syne.variable} ${newsreader.variable} ${jetbrains.variable}`}><body><a className="skip-link" href="#main">Skip to content</a><GlobalEffects/><DeerCrossing/><ForestAudio/><Menu/><main id="main">{children}</main></body></html>; }
+  return <html lang="en" data-scroll-behavior="smooth" className={`${syne.variable} ${newsreader.variable} ${jetbrains.variable}`}>
+    <body>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <GlobalEffects/>
+      <DeerCrossing/>
+      <ForestAudio/>
+      <Menu/>
+      <p className="mobile-desktop-note">For the best experience, open Raidor on a laptop or desktop.</p>
+      <main id="main">{children}</main>
+    </body>
+  </html>;
+}
