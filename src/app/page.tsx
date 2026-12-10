@@ -37,7 +37,7 @@ export default async function Home() {
         <small>{post.category} · {readingTime(post)} min read</small>
         <h3><Link prefetch={false} href={`/writeups/${post.slug}`}>{post.title}</Link></h3><p>{post.summary}</p>
       </article>)}</div>
-      <nav className="dispatch-links" aria-label="Explore Raidor"><Link prefetch={false} href="/playbooks">Incident playbooks</Link><Link prefetch={false} href="/projects">Projects</Link><Link prefetch={false} href="/projects/ctf-field-notes">Inside the notebook</Link><Link prefetch={false} href="/about">About Raidor</Link><SurpriseMe slugs={publishedPosts.map(post => post.slug)}/></nav>
+      <nav className="dispatch-links" aria-label="Explore Raidor"><Link prefetch={false} href="/playbooks">Incident playbooks</Link><Link prefetch={false} href="/projects">Projects</Link><Link prefetch={false} href="/projects/ctf-field-notes">Inside the notebook</Link><Link prefetch={false} href="/themes">Themes</Link><Link prefetch={false} href="/about">About Raidor</Link><SurpriseMe slugs={publishedPosts.map(post => post.slug)}/></nav>
     </section>
   </>;
 }

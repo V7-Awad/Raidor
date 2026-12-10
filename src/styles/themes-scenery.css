@@ -1,0 +1,525 @@
+/* --------------------------------------------------------------------------
+   Theme-Specific Horizon & Scenery Artwork
+   Styles .treeline variants for all 12 themes while preserving Forest baseline.
+   -------------------------------------------------------------------------- */
+
+.treeline .scenery-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.treeline .scenery-moon,
+.treeline .scenery-sun--neon,
+.treeline .scenery-cursor-sun {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.treeline .scenery-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.treeline .scenery-lights i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+/* ---------- Snow: Alpine Peaks & Glacier Moon ---------- */
+
+.treeline-snow {
+  background:
+    radial-gradient(ellipse at 75% 110%, rgba(157, 226, 255, 0.2), transparent 56%),
+    linear-gradient(180deg, transparent, #091320);
+}
+
+.scenery-moon--snow {
+  top: 13%;
+  left: 75%;
+  width: 24px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 36%, #ffffff, #d6f1ff 68%, #9de2ff);
+  box-shadow: 0 0 26px rgba(191, 234, 255, 0.48);
+}
+
+.scenery-crystals i {
+  width: 4px;
+  height: 4px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: #eaf7ff;
+  box-shadow: 0 0 8px rgba(191, 234, 255, 0.72);
+  opacity: 0.7;
+}
+
+.scenery-crystals i:nth-child(1) { left: 19%; top: 28%; }
+.scenery-crystals i:nth-child(2) { left: 37%; top: 20%; width: 3px; height: 3px; }
+.scenery-crystals i:nth-child(3) { left: 53%; top: 34%; }
+.scenery-crystals i:nth-child(4) { left: 66%; top: 18%; width: 3px; height: 3px; }
+.scenery-crystals i:nth-child(5) { left: 88%; top: 30%; }
+
+/* ---------- Halloween: Gnarled Dead Trees & Harvest Moon ---------- */
+
+.treeline-halloween {
+  background:
+    radial-gradient(ellipse at 74% 96%, rgba(182, 140, 255, 0.16), transparent 58%),
+    radial-gradient(ellipse at 74% 35%, rgba(255, 159, 67, 0.14), transparent 45%),
+    linear-gradient(180deg, transparent, #12091c);
+}
+
+.scenery-moon--harvest {
+  top: 9%;
+  left: 74%;
+  width: 34px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #ffe6b8, #ff9f43 70%, #c85c1d);
+  box-shadow: 0 0 32px rgba(255, 159, 67, 0.48);
+}
+
+.scenery-wisps i {
+  width: 4px;
+  height: 4px;
+  background: #ffb86c;
+  box-shadow: 0 0 10px 2px rgba(255, 159, 67, 0.55);
+}
+
+.scenery-wisps i:nth-child(even) {
+  background: #b68cff;
+  box-shadow: 0 0 10px 2px rgba(182, 140, 255, 0.52);
+}
+
+.scenery-wisps i:nth-child(1) { left: 21%; top: 44%; }
+.scenery-wisps i:nth-child(2) { left: 46%; top: 38%; }
+.scenery-wisps i:nth-child(3) { left: 62%; top: 56%; }
+.scenery-wisps i:nth-child(4) { left: 82%; top: 48%; }
+.scenery-wisps i:nth-child(5) { left: 91%; top: 34%; }
+
+/* ---------- Ocean: Deep-Sea Trench, Kelp & Bioluminescence ---------- */
+
+.treeline-ocean {
+  background:
+    radial-gradient(ellipse at 75% 110%, rgba(36, 124, 150, 0.34), transparent 58%),
+    linear-gradient(180deg, transparent, #05141f);
+}
+
+.scenery-moon--ocean {
+  top: 14%;
+  left: 76%;
+  width: 24px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180, 245, 247, 0.42), rgba(92, 225, 230, 0.12) 68%, transparent);
+  box-shadow: 0 0 34px rgba(92, 225, 230, 0.35);
+}
+
+.scenery-kelp-group {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.scenery-bio i {
+  width: 3px;
+  height: 3px;
+  background: #8eecef;
+  box-shadow: 0 0 10px 2px rgba(92, 225, 230, 0.62);
+}
+
+.scenery-bio i:nth-child(1) { left: 16%; top: 54%; }
+.scenery-bio i:nth-child(2) { left: 42%; top: 42%; width: 4px; height: 4px; }
+.scenery-bio i:nth-child(3) { left: 56%; top: 62%; }
+.scenery-bio i:nth-child(4) { left: 68%; top: 36%; }
+.scenery-bio i:nth-child(5) { left: 81%; top: 58%; width: 4px; height: 4px; }
+.scenery-bio i:nth-child(6) { left: 90%; top: 44%; }
+
+/* ---------- Desert: Sweeping Dunes, Saguaro & Crescent Moon ---------- */
+
+.treeline-desert {
+  background:
+    radial-gradient(ellipse at 75% 108%, rgba(232, 176, 104, 0.22), transparent 58%),
+    linear-gradient(180deg, transparent, #1b1008);
+}
+
+.scenery-moon--crescent {
+  top: 13%;
+  left: 76%;
+  width: 24px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 6px -2px 0 0 #f6d5a3;
+  filter: drop-shadow(0 0 10px rgba(240, 195, 133, 0.42));
+}
+
+.scenery-desert-stars i {
+  width: 2px;
+  height: 2px;
+  background: #f6d5a3;
+  box-shadow: 0 0 6px rgba(240, 195, 133, 0.55);
+  opacity: 0.65;
+}
+
+.scenery-desert-stars i:nth-child(1) { left: 26%; top: 22%; }
+.scenery-desert-stars i:nth-child(2) { left: 52%; top: 18%; }
+.scenery-desert-stars i:nth-child(3) { left: 64%; top: 30%; }
+.scenery-desert-stars i:nth-child(4) { left: 88%; top: 24%; }
+
+/* ---------- Neon: Cyberpunk Skyline, Synthwave Sun & Beacons ---------- */
+
+.treeline-neon {
+  background:
+    radial-gradient(ellipse at 74% 100%, rgba(255, 79, 216, 0.26), transparent 55%),
+    radial-gradient(ellipse at 35% 100%, rgba(56, 242, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, transparent, #0f0924);
+}
+
+.scenery-neon-grid {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, rgba(56, 242, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 79, 216, 0.12) 1px, transparent 1px);
+  background-size: 100% 6px, 28px 100%;
+  opacity: 0.45;
+}
+
+.scenery-sun--neon {
+  bottom: 18%;
+  left: 73%;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff8fe6 0%, #ff4fd8 48%, #38f2ff 100%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0% 52%,
+    transparent 52% 57%,
+    #000 57% 66%,
+    transparent 66% 71%,
+    #000 71% 81%,
+    transparent 81% 86%,
+    #000 86% 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0% 52%,
+    transparent 52% 57%,
+    #000 57% 66%,
+    transparent 66% 71%,
+    #000 71% 81%,
+    transparent 81% 86%,
+    #000 86% 100%
+  );
+  opacity: 0.9;
+}
+
+.scenery-beacons i {
+  width: 3px;
+  height: 3px;
+  background: #38f2ff;
+  box-shadow: 0 0 10px 2px rgba(56, 242, 255, 0.72);
+}
+
+.scenery-beacons i:nth-child(even) {
+  background: #ff4fd8;
+  box-shadow: 0 0 10px 2px rgba(255, 79, 216, 0.72);
+}
+
+.scenery-beacons i:nth-child(1) { left: 25%; top: 26%; }
+.scenery-beacons i:nth-child(2) { left: 43%; top: 18%; }
+.scenery-beacons i:nth-child(3) { left: 52%; top: 13%; }
+.scenery-beacons i:nth-child(4) { left: 71%; top: 20%; }
+
+/* ---------- Terminal: Stepped Waveform & Cursor Sun ---------- */
+
+.treeline-terminal {
+  background:
+    radial-gradient(ellipse at 74% 110%, rgba(77, 255, 136, 0.18), transparent 56%),
+    linear-gradient(180deg, transparent, #041007);
+}
+
+.scenery-crt-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    rgba(77, 255, 136, 0.04) 3px 4px
+  );
+}
+
+.scenery-cursor-sun {
+  top: 16%;
+  left: 76%;
+  width: 12px;
+  height: 20px;
+  background: #7bffa6;
+  box-shadow: 0 0 16px rgba(77, 255, 136, 0.56);
+}
+
+.scenery-packets i {
+  width: 4px;
+  height: 4px;
+  border-radius: 0;
+  background: #7bffa6;
+  box-shadow: 0 0 8px rgba(77, 255, 136, 0.72);
+}
+
+.scenery-packets i:nth-child(1) { left: 22%; top: 52%; }
+.scenery-packets i:nth-child(2) { left: 37%; top: 46%; }
+.scenery-packets i:nth-child(3) { left: 50%; top: 34%; }
+.scenery-packets i:nth-child(4) { left: 68%; top: 48%; }
+.scenery-packets i:nth-child(5) { left: 87%; top: 54%; }
+
+/* ---------- Ember: Volcanic Caldera, Magma Fissures & Sparks ---------- */
+
+.treeline-ember {
+  background:
+    radial-gradient(ellipse at 54% 114%, rgba(255, 115, 71, 0.3), transparent 52%),
+    radial-gradient(ellipse at 28% 112%, rgba(201, 70, 38, 0.16), transparent 48%),
+    linear-gradient(180deg, transparent, #180906);
+}
+
+.scenery-moon--ember {
+  top: 14%;
+  left: 77%;
+  width: 24px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #ffd2bc, #ff956b 68%, #9e321e);
+  box-shadow: 0 0 24px rgba(255, 115, 71, 0.42);
+  opacity: 0.86;
+}
+
+.scenery-sparks i {
+  width: 3px;
+  height: 3px;
+  background: #ffb08f;
+  box-shadow: 0 0 9px 2px rgba(255, 115, 71, 0.68);
+}
+
+.scenery-sparks i:nth-child(1) { left: 30%; top: 48%; }
+.scenery-sparks i:nth-child(2) { left: 52%; top: 34%; width: 2px; height: 2px; }
+.scenery-sparks i:nth-child(3) { left: 55%; top: 52%; }
+.scenery-sparks i:nth-child(4) { left: 66%; top: 40%; width: 2px; height: 2px; }
+.scenery-sparks i:nth-child(5) { left: 76%; top: 56%; }
+.scenery-sparks i:nth-child(6) { left: 84%; top: 44%; width: 2px; height: 2px; }
+
+/* ---------- Midnight: Starlit Ridge, Crescent & Constellations ---------- */
+
+.treeline-midnight {
+  background:
+    radial-gradient(ellipse at 75% 110%, rgba(68, 90, 166, 0.28), transparent 58%),
+    linear-gradient(180deg, transparent, #060a18);
+}
+
+.scenery-moon--midnight {
+  top: 14%;
+  left: 76%;
+  width: 24px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 6px -2px 0 0 #d4e0ff;
+  filter: drop-shadow(0 0 10px rgba(143, 168, 255, 0.45));
+}
+
+.scenery-midnight-stars i {
+  width: 2px;
+  height: 2px;
+  background: #d4e0ff;
+  box-shadow: 0 0 6px rgba(179, 196, 255, 0.65);
+}
+
+.scenery-midnight-stars i:nth-child(1) { left: 19%; top: 24%; }
+.scenery-midnight-stars i:nth-child(2) { left: 31%; top: 18%; }
+.scenery-midnight-stars i:nth-child(3) { left: 68%; top: 16%; }
+.scenery-midnight-stars i:nth-child(4) { left: 90%; top: 28%; }
+
+/* ---------- Context Integration & Responsive Sizing ---------- */
+
+.dispatch-mast .treeline {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  height: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%);
+  mask-image: linear-gradient(90deg, transparent, #000 25%);
+}
+
+.author-cover .treeline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 96px;
+}
+
+.reader-mode .treeline,
+html.reader-mode .treeline {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .dispatch-mast .treeline {
+    flex-basis: 100%;
+    height: 54px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .dispatch-mast .scenery-moon--harvest {
+    width: 22px;
+  }
+
+  .dispatch-mast .scenery-sun--neon {
+    width: 28px;
+    bottom: 14%;
+  }
+
+  .dispatch-mast .scenery-moon--snow,
+  .dispatch-mast .scenery-moon--ocean,
+  .dispatch-mast .scenery-moon--crescent,
+  .dispatch-mast .scenery-moon--ember,
+  .dispatch-mast .scenery-moon--midnight {
+    width: 18px;
+  }
+
+  .dispatch-mast .scenery-cursor-sun {
+    width: 9px;
+    height: 14px;
+  }
+}
+
+/* ---------- Motion & Reduced-Motion Support ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .scenery-crystals i,
+  .scenery-desert-stars i,
+  .scenery-midnight-stars i {
+    animation: scenery-twinkle 4.5s ease-in-out infinite alternate;
+  }
+
+  .scenery-crystals i:nth-child(2n),
+  .scenery-desert-stars i:nth-child(2n),
+  .scenery-midnight-stars i:nth-child(2n) {
+    animation-delay: -2.2s;
+  }
+
+  .scenery-wisps i {
+    animation: scenery-wisp-drift 6.5s ease-in-out infinite alternate;
+  }
+
+  .scenery-wisps i:nth-child(2n) {
+    animation-delay: -3.1s;
+  }
+
+  .scenery-kelp-group--a {
+    animation: scenery-kelp-sway 7s ease-in-out infinite alternate;
+  }
+
+  .scenery-kelp-group--b {
+    animation: scenery-kelp-sway 8.5s ease-in-out infinite alternate-reverse;
+  }
+
+  .scenery-bio i {
+    animation: scenery-orb-pulse 5s ease-in-out infinite alternate;
+  }
+
+  .scenery-bio i:nth-child(2n) {
+    animation-delay: -2.5s;
+  }
+
+  .scenery-beacons i {
+    animation: scenery-beacon-blink 2.8s ease-in-out infinite alternate;
+  }
+
+  .scenery-beacons i:nth-child(2n) {
+    animation-delay: -1.4s;
+  }
+
+  .scenery-cursor-sun {
+    animation: scenery-cursor-blink 1.2s steps(2, end) infinite;
+  }
+
+  .scenery-packets i {
+    animation: scenery-packet-blink 2.4s steps(2, end) infinite;
+  }
+
+  .scenery-packets i:nth-child(2n) {
+    animation-delay: -1.2s;
+  }
+
+  .scenery-sparks i {
+    animation: scenery-spark-rise 4.8s ease-out infinite;
+  }
+
+  .scenery-sparks i:nth-child(2n) {
+    animation-delay: -2.4s;
+  }
+
+  .scenery-sparks i:nth-child(3n) {
+    animation-delay: -1.3s;
+  }
+}
+
+@keyframes scenery-twinkle {
+  from { opacity: 0.28; transform: scale(0.88); }
+  to { opacity: 0.95; transform: scale(1.1); }
+}
+
+@keyframes scenery-wisp-drift {
+  from { opacity: 0.26; transform: translate(0, 4px); }
+  to { opacity: 0.95; transform: translate(6px, -6px); }
+}
+
+@keyframes scenery-kelp-sway {
+  from { transform: skewX(-2deg); }
+  to { transform: skewX(2deg); }
+}
+
+@keyframes scenery-orb-pulse {
+  from { opacity: 0.25; transform: translateY(4px) scale(0.85); }
+  to { opacity: 0.95; transform: translateY(-5px) scale(1.15); }
+}
+
+@keyframes scenery-beacon-blink {
+  from { opacity: 0.25; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes scenery-cursor-blink {
+  0%, 49% { opacity: 0.92; }
+  50%, 100% { opacity: 0.22; }
+}
+
+@keyframes scenery-packet-blink {
+  0%, 49% { opacity: 0.9; }
+  50%, 100% { opacity: 0.25; }
+}
+
+@keyframes scenery-spark-rise {
+  0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+  30% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(-16px) scale(0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treeline *,
+  .treeline *::before,
+  .treeline *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

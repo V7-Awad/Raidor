@@ -1,0 +1,7 @@
+html[data-theme="forest"] {
+  color-scheme: dark;
+}
+
+html[data-theme="forest"] .theme-atmosphere {
+  display: none;
+}

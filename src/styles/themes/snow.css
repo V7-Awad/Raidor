@@ -1,0 +1,293 @@
+/* --------------------------------------------------------------------------
+   Snow Theme — Dark Polar Night & Glacial Frost
+   -------------------------------------------------------------------------- */
+
+html[data-theme="snow"] {
+  color-scheme: dark;
+
+  /* Core Surfaces & Typography */
+  --void: #03060b;
+  --bg: #060b12;
+  --bg-ambient:
+    radial-gradient(ellipse 72% 48% at 50% -10%, rgba(191, 234, 255, 0.11), transparent 70%),
+    radial-gradient(ellipse 52% 42% at 85% 18%, rgba(157, 226, 255, 0.06), transparent 65%),
+    radial-gradient(ellipse 58% 46% at 12% 82%, rgba(124, 186, 232, 0.05), transparent 70%);
+  --ink: #0b1420;
+  --ash: #809bb5;
+  --bone: #e8f1fa;
+  --eye: #ffffff;
+  --line: rgba(165, 222, 255, 0.2);
+
+  --text-soft: #b8c9dc;
+  --text-dim: #94abc3;
+  --text-body-muted: #c9d9ea;
+
+  /* Focus, Selection & Skip Link */
+  --focus-ring: #bfeaff;
+  --selection-fg: #050d17;
+  --selection-bg: #9de2ff;
+  --skip-bg: #d6f1ff;
+  --skip-fg: #081522;
+
+  /* Accents & Primary CTA */
+  --accent: #bfeaff;
+  --accent-soft: #cbe2f5;
+  --accent-strong: #eaf7ff;
+  --accent-border: rgba(165, 222, 255, 0.36);
+  --signal: #9de2ff;
+
+  --cta-bg: #d6f1ff;
+  --cta-fg: #081522;
+  --cta-hover-bg: #ffffff;
+  --cta-hover-fg: #050d17;
+
+  /* Controls & Floating Menus */
+  --control-bg: rgba(11, 20, 32, 0.86);
+  --control-border: rgba(165, 222, 255, 0.28);
+  --control-fg: #d9e9f7;
+  --control-hover-border: rgba(191, 234, 255, 0.56);
+  --control-active-fg: #ffffff;
+  --control-active-border: rgba(157, 226, 255, 0.68);
+  --menu-backdrop: rgba(6, 11, 18, 0.94);
+
+  /* Notes / Toast / Popovers */
+  --note-bg: #0c1724;
+  --note-border: rgba(165, 222, 255, 0.34);
+  --note-fg: #e8f1fa;
+  --note-shadow: 0 18px 44px rgba(2, 6, 12, 0.72), 0 0 0 1px rgba(191, 234, 255, 0.08);
+
+  /* Inputs, Tags & Keyboard Hints */
+  --input-bg: #09111b;
+  --input-border: rgba(165, 222, 255, 0.26);
+  --tag-border: rgba(165, 222, 255, 0.26);
+  --tag-fg: #b8c9dc;
+  --tag-active-bg: rgba(157, 226, 255, 0.18);
+  --tag-active-border: rgba(157, 226, 255, 0.62);
+  --tag-active-fg: #ffffff;
+  --kbd-border: rgba(165, 222, 255, 0.3);
+  --kbd-fg: #c2d4e7;
+  --filter-label: #94abc3;
+
+  /* Code & Preformatted Blocks */
+  --inline-code-bg: rgba(157, 226, 255, 0.12);
+  --pre-border: rgba(165, 222, 255, 0.24);
+  --code-bg: #08101a;
+  --code-border: rgba(165, 222, 255, 0.28);
+  --code-shadow: 0 20px 50px rgba(2, 5, 11, 0.68);
+  --code-header-bg: #0c1725;
+  --code-header-border: rgba(165, 222, 255, 0.18);
+  --code-label-fg: #b8c9dc;
+  --code-dot: #9de2ff;
+  --code-dot-glow: rgba(157, 226, 255, 0.55);
+  --code-btn-border: rgba(165, 222, 255, 0.26);
+  --code-btn-fg: #c6d7e9;
+  --code-btn-hover-border: rgba(191, 234, 255, 0.62);
+
+  /* Prose Headings, Callouts, TOC & Zoom */
+  --heading-glyph: "#";
+  --heading-glyph-color: #9de2ff;
+  --callout-fg: #e2edf8;
+  --callout-border: rgba(165, 222, 255, 0.28);
+  --callout-accent: #9de2ff;
+  --callout-bg: rgba(14, 26, 41, 0.72);
+  --toc-border: rgba(165, 222, 255, 0.22);
+  --zoom-border: rgba(165, 222, 255, 0.34);
+  --zoom-backdrop: rgba(3, 6, 11, 0.92);
+
+  /* Case Study / Dossier Panels */
+  --case-bg: #0b1420;
+  --case-border: rgba(165, 222, 255, 0.32);
+  --case-shadow: 0 22px 54px rgba(2, 5, 10, 0.72);
+  --case-divider: rgba(165, 222, 255, 0.18);
+  --case-heading-fg: #ffffff;
+  --case-status-border: rgba(157, 226, 255, 0.44);
+  --case-status-fg: #bfeaff;
+  --case-sample-border: rgba(165, 222, 255, 0.28);
+  --case-sample-fg: #c6d8ea;
+  --case-dt-fg: #94abc3;
+  --case-dd-fg: #e8f1fa;
+  --case-tag-border: rgba(165, 222, 255, 0.26);
+  --case-tag-fg: #b8c9dc;
+  --case-timeline-label: #94abc3;
+  --case-timeline-rail: rgba(165, 222, 255, 0.24);
+  --case-dot-border: #9de2ff;
+  --case-dot-bg: #0e1a29;
+  --case-dot-glow: rgba(157, 226, 255, 0.55);
+  --case-link-fg: #d6e9fa;
+  --case-link-hover: #ffffff;
+  --case-link-num: #9de2ff;
+
+  /* Reader Mode Controls */
+  --reader-bg: rgba(11, 20, 32, 0.88);
+  --reader-border: rgba(165, 222, 255, 0.3);
+  --reader-fg: #d3e4f5;
+  --reader-active-bg: rgba(157, 226, 255, 0.18);
+  --reader-active-border: rgba(157, 226, 255, 0.65);
+  --reader-active-fg: #ffffff;
+
+  /* Radar Module */
+  --radar-bg: #0b1420;
+  --radar-border: rgba(165, 222, 255, 0.32);
+  --radar-fg: #e8f1fa;
+  --radar-shadow: 0 20px 50px rgba(2, 5, 11, 0.72);
+  --radar-screen-border: rgba(165, 222, 255, 0.28);
+  --radar-screen-core: rgba(157, 226, 255, 0.16);
+  --radar-screen-ring: rgba(165, 222, 255, 0.2);
+  --radar-sweep: rgba(191, 234, 255, 0.78);
+  --radar-sweep-tail: rgba(157, 226, 255, 0.18);
+  --radar-sweep-glow: rgba(157, 226, 255, 0.45);
+  --radar-ping: #bfeaff;
+
+  /* Project & Author Surfaces */
+  --project-bg: #0b1420;
+  --project-border: rgba(165, 222, 255, 0.28);
+  --project-hover-border: rgba(191, 234, 255, 0.58);
+  --project-index-fg: #9de2ff;
+  --project-open-fg: #d6f1ff;
+  --project-meta-border: rgba(165, 222, 255, 0.22);
+  --project-meta-fg: #b8c9dc;
+  --project-notes-fg: #c9d9ea;
+  --back-link-fg: #b8c9dc;
+  --author-bg: #0b1420;
+  --author-border: rgba(165, 222, 255, 0.3);
+
+  /* Playbooks & Clocks */
+  --playbook-border: rgba(165, 222, 255, 0.28);
+  --playbook-summary: #e8f1fa;
+  --playbook-marker: #9de2ff;
+  --clock-bg: #0b1420;
+  --clock-border: rgba(165, 222, 255, 0.3);
+  --clock-caption: #b8c9dc;
+  --clock-divider: rgba(165, 222, 255, 0.2);
+  --clock-btn-border: rgba(165, 222, 255, 0.32);
+
+  /* Evidence Trackers */
+  --evidence-bg: #0b1420;
+  --evidence-border: rgba(165, 222, 255, 0.32);
+  --evidence-track-fail: rgba(255, 166, 178, 0.42);
+  --evidence-btn-border: rgba(165, 222, 255, 0.3);
+  --evidence-btn-fg: #d7e8f8;
+  --evidence-btn-hover: rgba(157, 226, 255, 0.16);
+  --evidence-rail-idle: rgba(165, 222, 255, 0.2);
+
+  /* Interactive Cards */
+  --card-bg: #0b1420;
+  --card-border: rgba(165, 222, 255, 0.28);
+  --card-hover-border: rgba(191, 234, 255, 0.56);
+  --card-active-border: rgba(157, 226, 255, 0.72);
+  --card-active-bg: #0e1a29;
+  --card-active-glow: rgba(157, 226, 255, 0.16);
+
+  /* Atmospheric / Emblem & Legacy Tokens */
+  --rain-color: rgba(191, 234, 255, 0.28);
+  --deer-color: #d6f1ff;
+  --deer-glow: rgba(157, 226, 255, 0.35);
+  --lost-signal-fg: #b8c9dc;
+  --grain-opacity: 0.035;
+  --seams-opacity: 0.18;
+  --seams-color: rgba(165, 222, 255, 0.18);
+
+  /* Canopy Component Adaptation */
+  --canopy-caption: #b8c9dc;
+  --canopy-branch: #5e7e9c;
+  --canopy-leaf-1: #9de2ff;
+  --canopy-leaf-2: #bfeaff;
+  --canopy-leaf-3: #7cbbe0;
+  --canopy-leaf-4: #d6f1ff;
+  --canopy-leaf-stroke: rgba(191, 234, 255, 0.45);
+  --canopy-fruit: #ffffff;
+  --canopy-fruit-glow: rgba(191, 234, 255, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   Snowfall Atmosphere — Restrained Glacial Halo & Drifting Frost Specks
+   -------------------------------------------------------------------------- */
+
+html[data-theme="snow"] .theme-atmosphere {
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 85% 38% at 50% -6%,
+      rgba(191, 234, 255, 0.14),
+      rgba(157, 226, 255, 0.04) 50%,
+      transparent 78%
+    );
+}
+
+html[data-theme="snow"] .theme-atmosphere::before,
+html[data-theme="snow"] .theme-atmosphere::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Near frost specks */
+html[data-theme="snow"] .theme-atmosphere::before {
+  top: -240px;
+  opacity: 0.3;
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 38px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 96px 112px, rgba(191, 234, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 164px 54px, rgba(232, 241, 250, 0.78), transparent),
+    radial-gradient(1.2px 1.2px at 210px 186px, rgba(157, 226, 255, 0.82), transparent),
+    radial-gradient(1.5px 1.5px at 58px 204px, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1px 1px at 138px 148px, rgba(214, 241, 255, 0.75), transparent);
+  background-size: 240px 240px;
+  animation: snow-drift 22s linear infinite;
+}
+
+/* Far frost specks */
+html[data-theme="snow"] .theme-atmosphere::after {
+  top: -320px;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(1px 1px at 42px 64px, rgba(214, 241, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 148px 24px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 236px 132px, rgba(157, 226, 255, 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 88px 248px, rgba(232, 241, 250, 0.72), transparent),
+    radial-gradient(1px 1px at 286px 284px, rgba(191, 234, 255, 0.78), transparent);
+  background-size: 320px 320px;
+  animation: snow-drift-far 34s linear infinite;
+}
+
+@keyframes snow-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 240px, 0);
+  }
+}
+
+@keyframes snow-drift-far {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 320px, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme="snow"] .theme-atmosphere::before {
+    opacity: 0.24;
+  }
+
+  html[data-theme="snow"] .theme-atmosphere::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="snow"] .theme-atmosphere,
+  html[data-theme="snow"] .theme-atmosphere::before,
+  html[data-theme="snow"] .theme-atmosphere::after {
+    animation: none !important;
+  }
+}

@@ -17,5 +17,9 @@ export function GlobalEffects() {
     return () => document.removeEventListener("visibilitychange", onVisibilityChange);
   }, []);
 
-  return <><div className="grain" aria-hidden="true"/><div className="seams" aria-hidden="true"/></>;
+  return <>
+    <div className="theme-atmosphere" aria-hidden="true"/>
+    <div className="grain" aria-hidden="true"/>
+    <div className="seams" aria-hidden="true"/>
+  </>;
 }

@@ -1,0 +1,274 @@
+html[data-theme="ember"] {
+  color-scheme: dark;
+
+  --void: #050302;
+  --bg: #0b0605;
+  --bg-ambient:
+    radial-gradient(62% 48% at 14% 94%, rgba(168, 36, 20, 0.22), transparent 70%),
+    radial-gradient(54% 44% at 88% 90%, rgba(255, 115, 71, 0.14), transparent 72%),
+    radial-gradient(48% 36% at 50% 0%, rgba(120, 28, 18, 0.14), transparent 70%);
+
+  --ink: #120908;
+  --ash: #8f776e;
+  --bone: #f2e6e1;
+  --eye: #fff7f4;
+  --line: rgba(255, 149, 107, 0.16);
+
+  --text-soft: #cbb6ae;
+  --text-dim: #a68d85;
+  --text-body-muted: #d9c6be;
+
+  --focus-ring: #ff956b;
+  --selection-fg: #180703;
+  --selection-bg: #ff7347;
+  --skip-bg: #ff7c52;
+  --skip-fg: #1d0904;
+
+  --accent: #ff956b;
+  --accent-soft: #dbc2b8;
+  --accent-strong: #ffb08f;
+  --accent-border: rgba(255, 149, 107, 0.36);
+  --signal: #ff7347;
+
+  --cta-bg: #ff7c52;
+  --cta-fg: #1d0904;
+  --cta-hover-bg: #ff956b;
+  --cta-hover-fg: #160602;
+
+  --control-bg: rgba(23, 12, 10, 0.88);
+  --control-border: rgba(255, 149, 107, 0.22);
+  --control-fg: #f2e6e1;
+  --control-hover-border: rgba(255, 149, 107, 0.48);
+  --control-active-fg: #ffb08f;
+  --control-active-border: rgba(255, 115, 71, 0.6);
+
+  --menu-backdrop: rgba(12, 6, 5, 0.94);
+
+  --note-bg: rgba(23, 12, 10, 0.96);
+  --note-border: rgba(255, 149, 107, 0.32);
+  --note-fg: #f2e6e1;
+  --note-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 92, 46, 0.1);
+
+  --input-bg: #120908;
+  --input-border: rgba(255, 149, 107, 0.22);
+
+  --tag-border: rgba(255, 149, 107, 0.24);
+  --tag-fg: #cbb6ae;
+  --tag-active-bg: rgba(255, 115, 71, 0.18);
+  --tag-active-border: rgba(255, 115, 71, 0.6);
+  --tag-active-fg: #fff7f4;
+
+  --kbd-border: rgba(255, 149, 107, 0.28);
+  --kbd-fg: #e2cfc7;
+  --filter-label: #a68d85;
+
+  --inline-code-bg: rgba(255, 115, 71, 0.12);
+  --pre-border: rgba(255, 149, 107, 0.2);
+
+  --code-bg: #0f0706;
+  --code-border: rgba(255, 149, 107, 0.22);
+  --code-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --code-header-bg: #170c0a;
+  --code-header-border: rgba(255, 149, 107, 0.16);
+  --code-label-fg: #cbb6ae;
+  --code-dot: #ff7347;
+  --code-dot-glow: rgba(255, 115, 71, 0.45);
+  --code-btn-border: rgba(255, 149, 107, 0.24);
+  --code-btn-fg: #e2cfc7;
+  --code-btn-hover-border: rgba(255, 149, 107, 0.55);
+
+  --heading-glyph: "::";
+  --heading-glyph-color: #ff7347;
+
+  --callout-fg: #f2e6e1;
+  --callout-border: rgba(255, 149, 107, 0.24);
+  --callout-accent: #ff7347;
+  --callout-bg: rgba(23, 12, 10, 0.9);
+
+  --toc-border: rgba(255, 149, 107, 0.18);
+  --zoom-border: rgba(255, 149, 107, 0.3);
+  --zoom-backdrop: rgba(5, 3, 2, 0.92);
+
+  --case-bg: #120908;
+  --case-border: rgba(255, 149, 107, 0.22);
+  --case-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
+  --case-divider: rgba(255, 149, 107, 0.14);
+  --case-heading-fg: #fff7f4;
+  --case-status-border: rgba(255, 115, 71, 0.48);
+  --case-status-fg: #ffb08f;
+  --case-sample-border: rgba(255, 149, 107, 0.24);
+  --case-sample-fg: #cbb6ae;
+  --case-dt-fg: #a68d85;
+  --case-dd-fg: #f2e6e1;
+  --case-tag-border: rgba(255, 149, 107, 0.24);
+  --case-tag-fg: #d9c6be;
+  --case-timeline-label: #a68d85;
+  --case-timeline-rail: rgba(255, 149, 107, 0.2);
+  --case-dot-border: #ff7347;
+  --case-dot-bg: #170c0a;
+  --case-dot-glow: rgba(255, 115, 71, 0.45);
+  --case-link-fg: #f2e6e1;
+  --case-link-hover: #ff956b;
+  --case-link-num: #ff7347;
+
+  --reader-bg: rgba(18, 9, 8, 0.92);
+  --reader-border: rgba(255, 149, 107, 0.22);
+  --reader-fg: #cbb6ae;
+  --reader-active-bg: rgba(255, 115, 71, 0.18);
+  --reader-active-border: rgba(255, 115, 71, 0.55);
+  --reader-active-fg: #fff7f4;
+
+  --radar-bg: #120908;
+  --radar-border: rgba(255, 149, 107, 0.24);
+  --radar-fg: #f2e6e1;
+  --radar-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  --radar-screen-border: rgba(255, 149, 107, 0.28);
+  --radar-screen-core: rgba(255, 115, 71, 0.12);
+  --radar-screen-ring: rgba(255, 149, 107, 0.16);
+  --radar-sweep: rgba(255, 115, 71, 0.34);
+  --radar-sweep-tail: rgba(180, 42, 24, 0.16);
+  --radar-sweep-glow: rgba(255, 115, 71, 0.4);
+  --radar-ping: #ff956b;
+
+  --project-bg: #120908;
+  --project-border: rgba(255, 149, 107, 0.18);
+  --project-hover-border: rgba(255, 115, 71, 0.52);
+  --project-index-fg: #ff7347;
+  --project-open-fg: #ff956b;
+  --project-meta-border: rgba(255, 149, 107, 0.18);
+  --project-meta-fg: #cbb6ae;
+  --project-notes-fg: #d9c6be;
+
+  --back-link-fg: #cbb6ae;
+
+  --author-bg: #120908;
+  --author-border: rgba(255, 149, 107, 0.2);
+
+  --playbook-border: rgba(255, 149, 107, 0.2);
+  --playbook-summary: #fff7f4;
+  --playbook-marker: #ff7347;
+
+  --clock-bg: #120908;
+  --clock-border: rgba(255, 149, 107, 0.22);
+  --clock-caption: #a68d85;
+  --clock-divider: rgba(255, 149, 107, 0.16);
+  --clock-btn-border: rgba(255, 149, 107, 0.26);
+
+  --evidence-bg: #120908;
+  --evidence-border: rgba(255, 149, 107, 0.22);
+  --evidence-track-fail: rgba(255, 92, 66, 0.26);
+  --evidence-btn-border: rgba(255, 149, 107, 0.26);
+  --evidence-btn-fg: #f2e6e1;
+  --evidence-btn-hover: rgba(255, 115, 71, 0.16);
+  --evidence-rail-idle: rgba(255, 149, 107, 0.18);
+
+  --card-bg: #170c0a;
+  --card-border: rgba(255, 149, 107, 0.2);
+  --card-hover-border: rgba(255, 115, 71, 0.52);
+  --card-active-border: rgba(255, 115, 71, 0.68);
+  --card-active-bg: rgba(255, 115, 71, 0.14);
+  --card-active-glow: rgba(255, 115, 71, 0.22);
+
+  --rain-color: rgba(255, 149, 107, 0.2);
+  --deer-color: #ff956b;
+  --deer-glow: rgba(255, 115, 71, 0.35);
+  --lost-signal-fg: #ff956b;
+
+  --grain-opacity: 0.04;
+  --seams-opacity: 0.24;
+  --seams-color: rgba(255, 149, 107, 0.1);
+
+  --canopy-caption: #a68d85;
+  --canopy-branch: #5a2b22;
+  --canopy-leaf-1: #9e321e;
+  --canopy-leaf-2: #c94626;
+  --canopy-leaf-3: #e86535;
+  --canopy-leaf-4: #ff8c5a;
+  --canopy-leaf-stroke: rgba(255, 176, 143, 0.28);
+  --canopy-fruit: #ff7347;
+  --canopy-fruit-glow: rgba(255, 115, 71, 0.45);
+}
+
+html[data-theme="ember"] .theme-atmosphere {
+  display: block;
+  pointer-events: none;
+  background:
+    radial-gradient(65% 36% at 50% 104%, rgba(196, 48, 22, 0.2), transparent 72%),
+    radial-gradient(38% 24% at 18% 98%, rgba(255, 115, 71, 0.12), transparent 70%),
+    radial-gradient(36% 24% at 84% 98%, rgba(255, 149, 107, 0.1), transparent 70%);
+  animation: ember-hearth-breathe 9s ease-in-out infinite alternate;
+}
+
+html[data-theme="ember"] .theme-atmosphere::before,
+html[data-theme="ember"] .theme-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+html[data-theme="ember"] .theme-atmosphere::before {
+  opacity: 0.32;
+  background-image:
+    radial-gradient(2px 2px at 12% 84%, rgba(255, 149, 107, 0.85), transparent 70%),
+    radial-gradient(1.5px 1.5px at 29% 72%, rgba(255, 115, 71, 0.75), transparent 70%),
+    radial-gradient(2px 2px at 47% 88%, rgba(255, 176, 143, 0.7), transparent 70%),
+    radial-gradient(1.5px 1.5px at 66% 76%, rgba(255, 115, 71, 0.8), transparent 70%),
+    radial-gradient(2px 2px at 83% 86%, rgba(255, 149, 107, 0.75), transparent 70%);
+  animation: ember-motes-rise 16s linear infinite;
+}
+
+html[data-theme="ember"] .theme-atmosphere::after {
+  opacity: 0.22;
+  background-image:
+    radial-gradient(1.5px 1.5px at 21% 92%, rgba(255, 176, 143, 0.75), transparent 70%),
+    radial-gradient(2px 2px at 58% 94%, rgba(255, 115, 71, 0.8), transparent 70%),
+    radial-gradient(1.5px 1.5px at 76% 68%, rgba(255, 149, 107, 0.7), transparent 70%),
+    radial-gradient(1.5px 1.5px at 91% 79%, rgba(255, 115, 71, 0.65), transparent 70%);
+  animation: ember-motes-drift 22s linear infinite;
+}
+
+@keyframes ember-hearth-breathe {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ember-motes-rise {
+  0% {
+    transform: translate3d(0, 12px, 0);
+    opacity: 0.18;
+  }
+  45% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(-10px, -48px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ember-motes-drift {
+  0% {
+    transform: translate3d(0, 8px, 0);
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(12px, -56px, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="ember"] .theme-atmosphere,
+  html[data-theme="ember"] .theme-atmosphere::before,
+  html[data-theme="ember"] .theme-atmosphere::after {
+    animation: none !important;
+  }
+}

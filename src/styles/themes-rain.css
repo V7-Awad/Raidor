@@ -1,0 +1,317 @@
+/* Theme-tailored binary rain (0s & 1s) styling for all 9 themes.
+ * Designed to pair with `getRainColumns(theme)` in `src/config/theme-rain.ts`.
+ * Overrides globals.css `.binary-rain span { opacity: 0.25 }` with opaque theme
+ * colors and controlled opacity so columns remain legible without cluttering text.
+ */
+
+/* 1. Forest (default reference) */
+html[data-theme="forest"] .binary-rain span {
+  color: #b7eba2;
+  opacity: 0.25;
+}
+
+html[data-theme="forest"] .binary-rain span[data-variant="secondary"],
+html[data-theme="forest"] .binary-rain span.rain-secondary {
+  color: #9ed989;
+  opacity: 0.25;
+}
+
+/* 2. Snow — slower frost-tinted vertical/diagonal columns with crisp ice glow */
+html[data-theme="snow"] .binary-rain span {
+  color: #bfeaff;
+  opacity: 0.38;
+  font-size: 12px;
+  line-height: 1.75;
+  animation-name: binary-rain-snow;
+  text-shadow: 0 0 8px rgba(191, 234, 255, 0.45);
+  mask-image: linear-gradient(transparent 0%, #000 22%, #000 88%, transparent 100%);
+}
+
+html[data-theme="snow"] .binary-rain span[data-variant="secondary"],
+html[data-theme="snow"] .binary-rain span.rain-secondary {
+  color: #eaf7ff;
+  opacity: 0.44;
+  text-shadow: 0 0 10px rgba(234, 247, 255, 0.55);
+}
+
+html[data-theme="snow"] .binary-rain span[data-variant="accent"],
+html[data-theme="snow"] .binary-rain span.rain-accent {
+  color: #88d4ff;
+  opacity: 0.35;
+  text-shadow: 0 0 7px rgba(136, 212, 255, 0.4);
+}
+
+/* 3. Halloween — alternating pumpkin-amber & spectral-violet columns */
+html[data-theme="halloween"] .binary-rain span {
+  color: #ff9f43;
+  opacity: 0.4;
+  line-height: 1.62;
+  animation-name: binary-rain-halloween;
+  text-shadow: 0 0 9px rgba(255, 159, 67, 0.45);
+  mask-image: linear-gradient(transparent 0%, #000 20%, #000 90%, transparent 100%);
+}
+
+html[data-theme="halloween"] .binary-rain span[data-variant="secondary"],
+html[data-theme="halloween"] .binary-rain span.rain-secondary {
+  color: #b68cff;
+  opacity: 0.42;
+  text-shadow: 0 0 10px rgba(182, 140, 255, 0.5);
+}
+
+html[data-theme="halloween"] .binary-rain span[data-variant="accent"],
+html[data-theme="halloween"] .binary-rain span.rain-accent {
+  color: #ffd08a;
+  opacity: 0.36;
+  text-shadow: 0 0 8px rgba(255, 208, 138, 0.4);
+}
+
+/* 4. Ocean — undulating deep-sea aqua & teal streams */
+html[data-theme="ocean"] .binary-rain span {
+  color: #8eecef;
+  opacity: 0.38;
+  line-height: 1.7;
+  animation-name: binary-rain-ocean;
+  text-shadow: 0 0 9px rgba(92, 225, 230, 0.42);
+  mask-image: linear-gradient(transparent 0%, #000 22%, #000 88%, transparent 100%);
+}
+
+html[data-theme="ocean"] .binary-rain span[data-variant="secondary"],
+html[data-theme="ocean"] .binary-rain span.rain-secondary {
+  color: #5ce1e6;
+  opacity: 0.42;
+  text-shadow: 0 0 10px rgba(92, 225, 230, 0.5);
+}
+
+html[data-theme="ocean"] .binary-rain span[data-variant="accent"],
+html[data-theme="ocean"] .binary-rain span.rain-accent {
+  color: #38b2d6;
+  opacity: 0.36;
+  text-shadow: 0 0 8px rgba(56, 178, 214, 0.4);
+}
+
+/* 5. Desert — warm sand-gold & terracotta drifting columns */
+html[data-theme="desert"] .binary-rain span {
+  color: #f0c385;
+  opacity: 0.37;
+  line-height: 1.72;
+  animation-name: binary-rain-desert;
+  text-shadow: 0 0 6px rgba(232, 176, 104, 0.28);
+  mask-image: linear-gradient(transparent 0%, #000 24%, #000 86%, transparent 100%);
+}
+
+html[data-theme="desert"] .binary-rain span[data-variant="secondary"],
+html[data-theme="desert"] .binary-rain span.rain-secondary {
+  color: #e8b068;
+  opacity: 0.4;
+  text-shadow: 0 0 7px rgba(232, 176, 104, 0.32);
+}
+
+html[data-theme="desert"] .binary-rain span[data-variant="accent"],
+html[data-theme="desert"] .binary-rain span.rain-accent {
+  color: #d97b48;
+  opacity: 0.38;
+  text-shadow: 0 0 7px rgba(217, 123, 72, 0.32);
+}
+
+/* 6. Neon — high-contrast electric cyan & magenta streams */
+html[data-theme="neon"] .binary-rain span {
+  color: #38f2ff;
+  opacity: 0.42;
+  font-weight: 500;
+  line-height: 1.5;
+  text-shadow: 0 0 9px rgba(56, 242, 255, 0.65), 0 0 18px rgba(56, 242, 255, 0.28);
+  mask-image: linear-gradient(transparent 0%, #000 28%, #000 92%, transparent 100%);
+}
+
+html[data-theme="neon"] .binary-rain span[data-variant="secondary"],
+html[data-theme="neon"] .binary-rain span.rain-secondary {
+  color: #ff4fd8;
+  opacity: 0.42;
+  text-shadow: 0 0 9px rgba(255, 79, 216, 0.62), 0 0 18px rgba(255, 79, 216, 0.26);
+}
+
+html[data-theme="neon"] .binary-rain span[data-variant="accent"],
+html[data-theme="neon"] .binary-rain span.rain-accent {
+  color: #74f7ff;
+  opacity: 0.45;
+  text-shadow: 0 0 10px rgba(116, 247, 255, 0.7);
+}
+
+/* 7. Terminal — classic bright phosphor green matrix columns */
+html[data-theme="terminal"] .binary-rain span {
+  color: #4dff88;
+  opacity: 0.42;
+  font-weight: 500;
+  line-height: 1.48;
+  text-shadow: 0 0 8px rgba(77, 255, 136, 0.55), 0 0 16px rgba(77, 255, 136, 0.24);
+  mask-image: linear-gradient(transparent 0%, #000 32%, #000 94%, transparent 100%);
+}
+
+html[data-theme="terminal"] .binary-rain span[data-variant="secondary"],
+html[data-theme="terminal"] .binary-rain span.rain-secondary {
+  color: #7bffa6;
+  opacity: 0.44;
+  text-shadow: 0 0 9px rgba(123, 255, 166, 0.6), 0 0 18px rgba(77, 255, 136, 0.26);
+}
+
+html[data-theme="terminal"] .binary-rain span[data-variant="accent"],
+html[data-theme="terminal"] .binary-rain span.rain-accent {
+  color: #2bd668;
+  opacity: 0.38;
+  text-shadow: 0 0 7px rgba(43, 214, 104, 0.45);
+}
+
+/* 8. Ember — rising hot-glowing ember-orange & crimson spark columns */
+html[data-theme="ember"] .binary-rain span {
+  color: #ff956b;
+  opacity: 0.4;
+  line-height: 1.6;
+  animation-name: binary-rain-ember-rise;
+  text-shadow: 0 0 9px rgba(255, 115, 71, 0.55);
+  mask-image: linear-gradient(#000 0%, #000 68%, transparent 100%);
+}
+
+html[data-theme="ember"] .binary-rain span[data-variant="secondary"],
+html[data-theme="ember"] .binary-rain span.rain-secondary {
+  color: #ff5a3c;
+  opacity: 0.42;
+  text-shadow: 0 0 10px rgba(255, 90, 60, 0.58);
+}
+
+html[data-theme="ember"] .binary-rain span[data-variant="accent"],
+html[data-theme="ember"] .binary-rain span.rain-accent {
+  color: #ffb08f;
+  opacity: 0.44;
+  text-shadow: 0 0 10px rgba(255, 176, 143, 0.55);
+}
+
+/* 9. Midnight — starlight-silver & periwinkle nocturnal columns */
+html[data-theme="midnight"] .binary-rain span {
+  color: #b3c4ff;
+  opacity: 0.38;
+  line-height: 1.72;
+  animation-name: binary-rain-midnight;
+  text-shadow: 0 0 8px rgba(179, 196, 255, 0.42);
+  mask-image: linear-gradient(transparent 0%, #000 22%, #000 88%, transparent 100%);
+}
+
+html[data-theme="midnight"] .binary-rain span[data-variant="secondary"],
+html[data-theme="midnight"] .binary-rain span.rain-secondary {
+  color: #e7ebf7;
+  opacity: 0.42;
+  text-shadow: 0 0 8px rgba(231, 235, 247, 0.4);
+}
+
+html[data-theme="midnight"] .binary-rain span[data-variant="accent"],
+html[data-theme="midnight"] .binary-rain span.rain-accent {
+  color: #8fa8ff;
+  opacity: 0.36;
+  text-shadow: 0 0 7px rgba(143, 168, 255, 0.38);
+}
+
+/* Theme motion keyframes */
+@keyframes binary-rain-snow {
+  0% {
+    transform: translate3d(-6px, -100%, 0);
+  }
+  50% {
+    transform: translate3d(10px, 0vh, 0);
+  }
+  100% {
+    transform: translate3d(-4px, 100vh, 0);
+  }
+}
+
+@keyframes binary-rain-halloween {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0.34;
+  }
+  35% {
+    transform: translate3d(-5px, -18vh, 0);
+    opacity: 0.45;
+  }
+  70% {
+    transform: translate3d(5px, 42vh, 0);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(0, 100vh, 0);
+    opacity: 0.4;
+  }
+}
+
+@keyframes binary-rain-ocean {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  25% {
+    transform: translate3d(9px, -25vh, 0);
+  }
+  50% {
+    transform: translate3d(-7px, 20vh, 0);
+  }
+  75% {
+    transform: translate3d(8px, 65vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 100vh, 0);
+  }
+}
+
+@keyframes binary-rain-desert {
+  0% {
+    transform: translate3d(-14px, -100%, 0);
+  }
+  100% {
+    transform: translate3d(18px, 100vh, 0);
+  }
+}
+
+@keyframes binary-rain-ember-rise {
+  0% {
+    transform: translate3d(4px, 100vh, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-8px, 30vh, 0);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(6px, -110%, 0);
+    opacity: 0.42;
+  }
+}
+
+@keyframes binary-rain-midnight {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(0, 10vh, 0);
+    opacity: 0.44;
+  }
+  100% {
+    transform: translate3d(0, 100vh, 0);
+    opacity: 0.35;
+  }
+}
+
+/* Reader mode & reduced-motion safeguards */
+html.reader-mode .binary-rain {
+  display: none !important;
+}
+
+html.reader-mode .binary-rain span {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .binary-rain span,
+  .binary-rain span {
+    top: var(--rain-rest, 24%);
+    animation: none !important;
+    transform: none !important;
+  }
+}

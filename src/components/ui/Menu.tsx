@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const links = [["Home", "/"], ["Write-ups", "/writeups"], ["Playbooks", "/playbooks"], ["Projects", "/projects"], ["About", "/about"]];
+const links = [["Home", "/"], ["Write-ups", "/writeups"], ["Playbooks", "/playbooks"], ["Projects", "/projects"], ["Themes", "/themes"], ["About", "/about"]];
 export function Menu() {
   const [open, setOpen] = useState(false); const trigger = useRef<HTMLButtonElement>(null); const firstLink = useRef<HTMLAnchorElement>(null);
   useEffect(() => { if (open) firstLink.current?.focus(); }, [open]);

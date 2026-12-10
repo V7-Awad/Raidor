@@ -1,0 +1,397 @@
+/* Theme-specific crossing silhouette animations (complementing .deer-track / .deer-crossing in globals.css). */
+
+.crossing-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ── Desert: Walking Camel ────────────────────────────────────────────────── */
+.crossing-desert .crossing-camel-stride {
+  transform-box: view-box;
+  transform-origin: 75px 52px;
+  animation: camel-amble 0.72s ease-in-out infinite;
+}
+
+.crossing-camel-leg {
+  transform-box: view-box;
+  animation: camel-leg-swing 0.36s ease-in-out infinite alternate;
+}
+
+.crossing-camel-leg-back {
+  transform-origin: 37px 55px;
+}
+
+.crossing-camel-leg-front {
+  transform-origin: 87px 55px;
+  animation-delay: -0.08s;
+}
+
+.crossing-camel-leg-far {
+  opacity: 0.45;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes camel-amble {
+  0%, 100% {
+    transform: translateY(1.5px) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(1.4deg);
+  }
+}
+
+@keyframes camel-leg-swing {
+  from {
+    transform: rotate(-17deg);
+  }
+  to {
+    transform: rotate(19deg);
+  }
+}
+
+/* ── Snow: Bounding Arctic Wolf ───────────────────────────────────────────── */
+.crossing-snow .crossing-wolf-stride {
+  transform-box: view-box;
+  transform-origin: 72px 48px;
+  animation: wolf-bound 0.38s ease-in-out infinite alternate;
+}
+
+.crossing-wolf-leg {
+  transform-box: view-box;
+  animation: wolf-leg-swing 0.38s ease-in-out infinite alternate;
+}
+
+.crossing-wolf-leg-back {
+  transform-origin: 37px 51px;
+  animation-direction: alternate-reverse;
+}
+
+.crossing-wolf-leg-front {
+  transform-origin: 89px 51px;
+}
+
+.crossing-wolf-leg-far {
+  opacity: 0.46;
+  animation-delay: -0.2s;
+}
+
+@keyframes wolf-bound {
+  from {
+    transform: translateY(4px) rotate(4deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+}
+
+@keyframes wolf-leg-swing {
+  from {
+    transform: rotate(-34deg);
+  }
+  to {
+    transform: rotate(34deg);
+  }
+}
+
+/* ── Halloween: Flying Bat ────────────────────────────────────────────────── */
+.crossing-halloween .crossing-bat-flight {
+  transform-box: view-box;
+  transform-origin: 76px 48px;
+  animation: bat-swoop 0.48s ease-in-out infinite;
+}
+
+.crossing-bat-wing-near {
+  transform-box: view-box;
+  transform-origin: 74px 48px;
+  animation: bat-wing-near 0.24s ease-in-out infinite alternate;
+}
+
+.crossing-bat-wing-far {
+  opacity: 0.5;
+  transform-box: view-box;
+  transform-origin: 82px 46px;
+  animation: bat-wing-far 0.24s ease-in-out infinite alternate;
+}
+
+@keyframes bat-swoop {
+  0%, 100% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(5deg);
+  }
+}
+
+@keyframes bat-wing-near {
+  from {
+    transform: rotate(-12deg) scaleY(1);
+  }
+  to {
+    transform: rotate(18deg) scaleY(-0.52);
+  }
+}
+
+@keyframes bat-wing-far {
+  from {
+    transform: rotate(10deg) scaleY(1);
+  }
+  to {
+    transform: rotate(-18deg) scaleY(-0.48);
+  }
+}
+
+/* ── Ocean: Gliding Manta Ray ─────────────────────────────────────────────── */
+.crossing-ocean .crossing-manta-glide {
+  transform-box: view-box;
+  transform-origin: 76px 52px;
+  animation: manta-glide 1.05s ease-in-out infinite;
+}
+
+.crossing-manta-wing-near {
+  transform-box: view-box;
+  transform-origin: 76px 54px;
+  animation: manta-wing-wave 0.7s ease-in-out infinite alternate;
+}
+
+.crossing-manta-wing-far {
+  opacity: 0.48;
+  transform-box: view-box;
+  transform-origin: 78px 46px;
+  animation: manta-wing-wave 0.7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes manta-glide {
+  0%, 100% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(4px) rotate(2deg);
+  }
+}
+
+@keyframes manta-wing-wave {
+  from {
+    transform: scaleY(0.84) skewX(-3deg);
+  }
+  to {
+    transform: scaleY(1.1) skewX(3deg);
+  }
+}
+
+/* ── Neon: Streaking Cyber Hoverbike ──────────────────────────────────────── */
+.crossing-neon .crossing-neon-craft {
+  transform-box: view-box;
+  transform-origin: 88px 48px;
+  animation: neon-hover 0.32s ease-in-out infinite alternate;
+}
+
+.crossing-neon-trail {
+  color: var(--accent-strong, currentColor);
+  transform-box: view-box;
+  transform-origin: 48px 50px;
+  animation: neon-trail-pulse 0.28s ease-in-out infinite alternate;
+}
+
+.crossing-neon-visor {
+  color: var(--accent-strong, currentColor);
+}
+
+@keyframes neon-hover {
+  from {
+    transform: translateY(-2px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(2px) rotate(1deg);
+  }
+}
+
+@keyframes neon-trail-pulse {
+  from {
+    opacity: 0.42;
+    transform: scaleX(0.86);
+  }
+  to {
+    opacity: 0.95;
+    transform: scaleX(1.08);
+  }
+}
+
+/* ── Terminal: Scurrying Hex Bug ──────────────────────────────────────────── */
+.crossing-terminal .crossing-bug-body {
+  transform-box: view-box;
+  transform-origin: 68px 48px;
+  animation: bug-scurry 0.16s ease-in-out infinite alternate;
+}
+
+.crossing-bug-leg {
+  transform-box: view-box;
+  animation: bug-leg-stride 0.16s ease-in-out infinite alternate;
+}
+
+.crossing-bug-leg-a {
+  animation-direction: alternate;
+}
+
+.crossing-bug-leg-b {
+  animation-direction: alternate-reverse;
+}
+
+.crossing-bug-leg-far {
+  opacity: 0.46;
+}
+
+.crossing-bug-leg-1 {
+  transform-origin: 44px 52px;
+}
+
+.crossing-bug-leg-2 {
+  transform-origin: 66px 53px;
+}
+
+.crossing-bug-leg-3 {
+  transform-origin: 88px 52px;
+}
+
+@keyframes bug-scurry {
+  from {
+    transform: translateY(-1.5px);
+  }
+  to {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes bug-leg-stride {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+/* ── Ember: Flying Ember Dragon / Phoenix ─────────────────────────────────── */
+.crossing-ember .crossing-ember-flight {
+  transform-box: view-box;
+  transform-origin: 78px 48px;
+  animation: ember-soar 0.56s ease-in-out infinite;
+}
+
+.crossing-ember-wing-near {
+  transform-box: view-box;
+  transform-origin: 78px 49px;
+  animation: ember-wing-beat 0.34s ease-in-out infinite alternate;
+}
+
+.crossing-ember-wing-far {
+  opacity: 0.48;
+  transform-box: view-box;
+  transform-origin: 84px 47px;
+  animation: ember-wing-beat 0.34s ease-in-out infinite alternate-reverse;
+}
+
+.crossing-ember-spark {
+  animation: ember-spark-flicker 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes ember-soar {
+  0%, 100% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(3deg);
+  }
+}
+
+@keyframes ember-wing-beat {
+  from {
+    transform: rotate(-10deg) scaleY(1);
+  }
+  to {
+    transform: rotate(16deg) scaleY(0.52);
+  }
+}
+
+@keyframes ember-spark-flicker {
+  from {
+    opacity: 0.25;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateX(-4px);
+  }
+}
+
+/* ── Midnight: Fluttering Luna Moth ───────────────────────────────────────── */
+.crossing-midnight .crossing-midnight-flight {
+  transform-box: view-box;
+  transform-origin: 76px 50px;
+  animation: midnight-flutter-bob 0.44s ease-in-out infinite;
+}
+
+.crossing-midnight-wing-near {
+  transform-box: view-box;
+  transform-origin: 82px 48px;
+  animation: midnight-wing-flutter 0.22s ease-in-out infinite alternate;
+}
+
+.crossing-midnight-wing-far {
+  opacity: 0.46;
+  transform-box: view-box;
+  transform-origin: 86px 46px;
+  animation: midnight-wing-flutter 0.22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes midnight-flutter-bob {
+  0%, 100% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(4px) rotate(3deg);
+  }
+}
+
+@keyframes midnight-wing-flutter {
+  from {
+    transform: rotate(-10deg) scaleY(1);
+  }
+  to {
+    transform: rotate(16deg) scaleY(0.5);
+  }
+}
+
+/* ── Reader Mode & Reduced Motion ─────────────────────────────────────────── */
+html.reader-mode .deer-track {
+  display: none;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deer-crossing,
+  .crossing-camel-stride,
+  .crossing-camel-leg,
+  .crossing-wolf-stride,
+  .crossing-wolf-leg,
+  .crossing-bat-flight,
+  .crossing-bat-wing-near,
+  .crossing-bat-wing-far,
+  .crossing-manta-glide,
+  .crossing-manta-wing-near,
+  .crossing-manta-wing-far,
+  .crossing-neon-craft,
+  .crossing-neon-trail,
+  .crossing-bug-body,
+  .crossing-bug-leg,
+  .crossing-ember-flight,
+  .crossing-ember-wing-near,
+  .crossing-ember-wing-far,
+  .crossing-ember-spark,
+  .crossing-midnight-flight,
+  .crossing-midnight-wing-near,
+  .crossing-midnight-wing-far {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,216 @@
+html[data-theme="desert"] {
+  color-scheme: dark;
+
+  /* Core nocturnal desert surfaces & typography */
+  --void: #060402;
+  --bg: #0c0805;
+  --bg-ambient:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(168, 92, 42, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 85% 18%, rgba(232, 176, 104, 0.08), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 15% 88%, rgba(132, 64, 28, 0.11), transparent 65%);
+  --ink: #17100a;
+  --ash: #8d7c68;
+  --bone: #f2e8dc;
+  --eye: #fffaf2;
+  --line: rgba(232, 176, 104, 0.18);
+
+  --text-soft: #cbbba7;
+  --text-dim: #a89680;
+  --text-body-muted: #b9a792;
+  --focus-ring: #f2c687;
+  --selection-fg: #1a1006;
+  --selection-bg: #e8b068;
+  --skip-bg: #e8b46d;
+  --skip-fg: #1d1206;
+
+  /* Burnished ochre & sand-gold accents */
+  --accent: #f0c385;
+  --accent-soft: #d6c3aa;
+  --accent-strong: #f6d5a3;
+  --accent-border: rgba(232, 176, 104, 0.42);
+  --signal: #e8b068;
+
+  /* Primary CTAs */
+  --cta-bg: #e8b46d;
+  --cta-fg: #1d1206;
+  --cta-hover-bg: #f3c889;
+  --cta-hover-fg: #150c03;
+
+  /* Interactive controls & menus */
+  --control-bg: rgba(23, 16, 10, 0.88);
+  --control-border: rgba(214, 158, 92, 0.28);
+  --control-fg: #e6d7c5;
+  --control-hover-border: rgba(232, 176, 104, 0.56);
+  --control-active-fg: #fffaf2;
+  --control-active-border: rgba(240, 195, 133, 0.72);
+  --menu-backdrop: rgba(13, 9, 6, 0.96);
+
+  /* Floating notes & inputs */
+  --note-bg: #150f0a;
+  --note-border: rgba(214, 158, 92, 0.26);
+  --note-fg: #ede0d1;
+  --note-shadow: 0 18px 44px rgba(4, 2, 1, 0.72);
+  --input-bg: #120c08;
+  --input-border: rgba(214, 158, 92, 0.28);
+
+  /* Tags, keyboard badges, filter labels */
+  --tag-border: rgba(214, 158, 92, 0.26);
+  --tag-fg: #cbbba7;
+  --tag-active-bg: rgba(232, 176, 104, 0.18);
+  --tag-active-border: rgba(240, 195, 133, 0.65);
+  --tag-active-fg: #fffaf2;
+  --kbd-border: rgba(214, 158, 92, 0.3);
+  --kbd-fg: #d9c9b5;
+  --filter-label: #b4a28c;
+
+  /* Code blocks & inline code */
+  --inline-code-bg: rgba(232, 176, 104, 0.12);
+  --pre-border: rgba(214, 158, 92, 0.24);
+  --code-bg: #110b07;
+  --code-border: rgba(214, 158, 92, 0.26);
+  --code-shadow: 0 16px 38px rgba(3, 2, 1, 0.68);
+  --code-header-bg: #18100a;
+  --code-header-border: rgba(214, 158, 92, 0.2);
+  --code-label-fg: #cbbba7;
+  --code-dot: #e8b068;
+  --code-dot-glow: rgba(232, 176, 104, 0.45);
+  --code-btn-border: rgba(214, 158, 92, 0.3);
+  --code-btn-fg: #e2d3c0;
+  --code-btn-hover-border: rgba(240, 195, 133, 0.62);
+
+  /* Editorial & prose elements */
+  --heading-glyph: "#";
+  --heading-glyph-color: #e8b068;
+  --callout-fg: #f0e4d6;
+  --callout-border: rgba(214, 158, 92, 0.28);
+  --callout-accent: #e8b068;
+  --callout-bg: rgba(26, 18, 11, 0.78);
+  --toc-border: rgba(214, 158, 92, 0.22);
+  --zoom-border: rgba(214, 158, 92, 0.3);
+  --zoom-backdrop: rgba(6, 4, 2, 0.92);
+
+  /* Case dossier cards & timelines */
+  --case-bg: #130d08;
+  --case-border: rgba(214, 158, 92, 0.24);
+  --case-shadow: 0 18px 42px rgba(4, 2, 1, 0.68);
+  --case-divider: rgba(214, 158, 92, 0.16);
+  --case-heading-fg: #fffaf2;
+  --case-status-border: rgba(232, 176, 104, 0.42);
+  --case-status-fg: #f0c385;
+  --case-sample-border: rgba(214, 158, 92, 0.26);
+  --case-sample-fg: #d6c6b2;
+  --case-dt-fg: #a89680;
+  --case-dd-fg: #f2e8dc;
+  --case-tag-border: rgba(214, 158, 92, 0.24);
+  --case-tag-fg: #cbbba7;
+  --case-timeline-label: #b4a28c;
+  --case-timeline-rail: rgba(214, 158, 92, 0.24);
+  --case-dot-border: #e8b068;
+  --case-dot-bg: #17100a;
+  --case-dot-glow: rgba(232, 176, 104, 0.38);
+  --case-link-fg: #f0e4d6;
+  --case-link-hover: #fffaf2;
+  --case-link-num: #e8b068;
+
+  /* Reader mode controls */
+  --reader-bg: rgba(21, 14, 9, 0.9);
+  --reader-border: rgba(214, 158, 92, 0.26);
+  --reader-fg: #e2d3c0;
+  --reader-active-bg: rgba(232, 176, 104, 0.2);
+  --reader-active-border: rgba(240, 195, 133, 0.65);
+  --reader-active-fg: #fffaf2;
+
+  /* Radar widget */
+  --radar-bg: #120c08;
+  --radar-border: rgba(214, 158, 92, 0.25);
+  --radar-fg: #e6d7c5;
+  --radar-shadow: 0 18px 40px rgba(4, 2, 1, 0.7);
+  --radar-screen-border: rgba(232, 176, 104, 0.34);
+  --radar-screen-core: rgba(232, 176, 104, 0.14);
+  --radar-screen-ring: rgba(232, 176, 104, 0.22);
+  --radar-sweep: rgba(240, 195, 133, 0.52);
+  --radar-sweep-tail: rgba(232, 176, 104, 0.16);
+  --radar-sweep-glow: rgba(232, 176, 104, 0.26);
+  --radar-ping: #f6d5a3;
+
+  /* Project cards & metadata */
+  --project-bg: #140e09;
+  --project-border: rgba(214, 158, 92, 0.22);
+  --project-hover-border: rgba(232, 176, 104, 0.5);
+  --project-index-fg: #e8b068;
+  --project-open-fg: #f0c385;
+  --project-meta-border: rgba(214, 158, 92, 0.18);
+  --project-meta-fg: #cbbba7;
+  --project-notes-fg: #b9a792;
+  --back-link-fg: #cbbba7;
+
+  /* Author & playbook */
+  --author-bg: #140e09;
+  --author-border: rgba(214, 158, 92, 0.22);
+  --playbook-border: rgba(214, 158, 92, 0.24);
+  --playbook-summary: #f2e8dc;
+  --playbook-marker: #e8b068;
+
+  /* Clock widget */
+  --clock-bg: #130d08;
+  --clock-border: rgba(214, 158, 92, 0.24);
+  --clock-caption: #b4a28c;
+  --clock-divider: rgba(214, 158, 92, 0.18);
+  --clock-btn-border: rgba(214, 158, 92, 0.3);
+
+  /* Evidence tracker */
+  --evidence-bg: #130d08;
+  --evidence-border: rgba(214, 158, 92, 0.24);
+  --evidence-track-fail: rgba(212, 104, 72, 0.36);
+  --evidence-btn-border: rgba(214, 158, 92, 0.28);
+  --evidence-btn-fg: #e6d7c5;
+  --evidence-btn-hover: rgba(232, 176, 104, 0.14);
+  --evidence-rail-idle: rgba(214, 158, 92, 0.2);
+
+  /* Generic cards & active states */
+  --card-bg: #150e09;
+  --card-border: rgba(214, 158, 92, 0.22);
+  --card-hover-border: rgba(232, 176, 104, 0.48);
+  --card-active-border: rgba(240, 195, 133, 0.65);
+  --card-active-bg: #1b120b;
+  --card-active-glow: rgba(232, 176, 104, 0.14);
+
+  /* Atmospheric / motif tokens */
+  --rain-color: rgba(232, 176, 104, 0.18);
+  --deer-color: #e8b068;
+  --deer-glow: rgba(232, 176, 104, 0.36);
+  --lost-signal-fg: #cbbba7;
+  --grain-opacity: 0.04;
+  --seams-opacity: 0.24;
+  --seams-color: rgba(214, 158, 92, 0.16);
+
+  /* Canopy / botanical fallback palette warmed to desert scrub */
+  --canopy-caption: #b4a28c;
+  --canopy-branch: #5e442c;
+  --canopy-leaf-1: #7b5c3b;
+  --canopy-leaf-2: #987349;
+  --canopy-leaf-3: #b88c58;
+  --canopy-leaf-4: #d8a96e;
+  --canopy-leaf-stroke: rgba(240, 195, 133, 0.24);
+  --canopy-fruit: #e8b068;
+  --canopy-fruit-glow: rgba(232, 176, 104, 0.38);
+}
+
+/* Subtle static nocturnal horizon dust vignette */
+html[data-theme="desert"] .theme-atmosphere {
+  display: block;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 95% 42% at 50% 100%, rgba(156, 86, 40, 0.14), transparent 70%),
+    radial-gradient(ellipse 75% 32% at 50% 0%, rgba(232, 176, 104, 0.07), transparent 68%),
+    radial-gradient(circle at 50% 50%, transparent 56%, rgba(4, 2, 1, 0.42) 100%);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="desert"] .theme-atmosphere,
+  html[data-theme="desert"] .theme-atmosphere::before,
+  html[data-theme="desert"] .theme-atmosphere::after {
+    animation: none !important;
+  }
+}

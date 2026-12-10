@@ -1,0 +1,259 @@
+html[data-theme="midnight"] {
+  color-scheme: dark;
+
+  /* Core dark surfaces & celestial ambient glow */
+  --void: #020308;
+  --bg: #04060e;
+  --bg-ambient:
+    radial-gradient(960px 540px at 14% 8%, rgba(72, 98, 204, 0.14), transparent 64%),
+    radial-gradient(840px 520px at 86% 14%, rgba(143, 168, 255, 0.1), transparent 62%),
+    radial-gradient(760px 480px at 52% 92%, rgba(44, 62, 148, 0.11), transparent 68%);
+  --ink: #080c1b;
+  --ash: #7a85ab;
+  --bone: #e7ebf7;
+  --eye: #ffffff;
+  --line: rgba(143, 168, 255, 0.2);
+
+  /* Typography & accessibility */
+  --text-soft: #b2bbd6;
+  --text-dim: #8c96b8;
+  --text-body-muted: #cdd6f0;
+  --focus-ring: #a3b8ff;
+  --selection-fg: #040714;
+  --selection-bg: #8fa8ff;
+  --skip-bg: #b3c4ff;
+  --skip-fg: #040714;
+
+  /* Starlight periwinkle-silver accents & CTAs */
+  --accent: #b3c4ff;
+  --accent-soft: #c4cfee;
+  --accent-strong: #d4e0ff;
+  --accent-border: rgba(163, 184, 255, 0.42);
+  --signal: #8fa8ff;
+
+  --cta-bg: #a3b8ff;
+  --cta-fg: #070d24;
+  --cta-hover-bg: #c9d6ff;
+  --cta-hover-fg: #040714;
+
+  /* Controls & menus */
+  --control-bg: rgba(10, 15, 34, 0.88);
+  --control-border: rgba(143, 168, 255, 0.24);
+  --control-fg: #dbe3fa;
+  --control-hover-border: rgba(179, 196, 255, 0.52);
+  --control-active-fg: #ffffff;
+  --control-active-border: #8fa8ff;
+  --menu-backdrop: rgba(6, 9, 22, 0.94);
+
+  /* Notes & inputs */
+  --note-bg: rgba(10, 15, 34, 0.9);
+  --note-border: rgba(143, 168, 255, 0.26);
+  --note-fg: #dbe3fa;
+  --note-shadow: 0 18px 42px rgba(2, 3, 8, 0.72);
+  --input-bg: #080c1b;
+  --input-border: rgba(143, 168, 255, 0.28);
+
+  /* Tags, keyboard hints & filter labels */
+  --tag-border: rgba(143, 168, 255, 0.28);
+  --tag-fg: #c6d1f0;
+  --tag-active-bg: rgba(143, 168, 255, 0.2);
+  --tag-active-border: #a3b8ff;
+  --tag-active-fg: #ffffff;
+  --kbd-border: rgba(143, 168, 255, 0.3);
+  --kbd-fg: #c2cce8;
+  --filter-label: #9ca7ca;
+
+  /* Code blocks & inline code */
+  --inline-code-bg: rgba(143, 168, 255, 0.14);
+  --pre-border: rgba(143, 168, 255, 0.22);
+  --code-bg: #070b18;
+  --code-border: rgba(143, 168, 255, 0.24);
+  --code-shadow: 0 18px 40px rgba(2, 3, 8, 0.76);
+  --code-header-bg: #0a0f22;
+  --code-header-border: rgba(143, 168, 255, 0.18);
+  --code-label-fg: #b2bbd6;
+  --code-dot: #8fa8ff;
+  --code-dot-glow: rgba(143, 168, 255, 0.65);
+  --code-btn-border: rgba(143, 168, 255, 0.28);
+  --code-btn-fg: #dbe3fa;
+  --code-btn-hover-border: #b3c4ff;
+
+  /* Article headings, callouts, TOC & zoom */
+  --heading-glyph: "✦";
+  --heading-glyph-color: #8fa8ff;
+  --callout-fg: #e1e7f8;
+  --callout-border: rgba(143, 168, 255, 0.26);
+  --callout-accent: #8fa8ff;
+  --callout-bg: rgba(10, 15, 34, 0.82);
+  --toc-border: rgba(143, 168, 255, 0.22);
+  --zoom-border: rgba(163, 184, 255, 0.32);
+  --zoom-backdrop: rgba(2, 3, 8, 0.92);
+
+  /* Case dossier component */
+  --case-bg: #080c1b;
+  --case-border: rgba(143, 168, 255, 0.24);
+  --case-shadow: 0 20px 44px rgba(2, 3, 8, 0.74);
+  --case-divider: rgba(143, 168, 255, 0.16);
+  --case-heading-fg: #ffffff;
+  --case-status-border: rgba(163, 184, 255, 0.42);
+  --case-status-fg: #d4e0ff;
+  --case-sample-border: rgba(143, 168, 255, 0.26);
+  --case-sample-fg: #b2bbd6;
+  --case-dt-fg: #9ca7ca;
+  --case-dd-fg: #e7ebf7;
+  --case-tag-border: rgba(143, 168, 255, 0.26);
+  --case-tag-fg: #cdd6f0;
+  --case-timeline-label: #b2bbd6;
+  --case-timeline-rail: rgba(143, 168, 255, 0.22);
+  --case-dot-border: #a3b8ff;
+  --case-dot-bg: #0a0f22;
+  --case-dot-glow: rgba(143, 168, 255, 0.6);
+  --case-link-fg: #cdd6f0;
+  --case-link-hover: #ffffff;
+  --case-link-num: #8fa8ff;
+
+  /* Reader mode toggle */
+  --reader-bg: rgba(10, 15, 34, 0.86);
+  --reader-border: rgba(143, 168, 255, 0.24);
+  --reader-fg: #cdd6f0;
+  --reader-active-bg: rgba(143, 168, 255, 0.2);
+  --reader-active-border: #a3b8ff;
+  --reader-active-fg: #ffffff;
+
+  /* Radar widget */
+  --radar-bg: #080c1b;
+  --radar-border: rgba(143, 168, 255, 0.24);
+  --radar-fg: #dbe3fa;
+  --radar-shadow: 0 18px 40px rgba(2, 3, 8, 0.72);
+  --radar-screen-border: rgba(143, 168, 255, 0.3);
+  --radar-screen-core: rgba(143, 168, 255, 0.28);
+  --radar-screen-ring: rgba(143, 168, 255, 0.18);
+  --radar-sweep: rgba(179, 196, 255, 0.55);
+  --radar-sweep-tail: rgba(143, 168, 255, 0.16);
+  --radar-sweep-glow: rgba(143, 168, 255, 0.22);
+  --radar-ping: #d4e0ff;
+
+  /* Projects, author & playbook */
+  --project-bg: #0a0f22;
+  --project-border: rgba(143, 168, 255, 0.2);
+  --project-hover-border: rgba(179, 196, 255, 0.48);
+  --project-index-fg: #8fa8ff;
+  --project-open-fg: #d4e0ff;
+  --project-meta-border: rgba(143, 168, 255, 0.2);
+  --project-meta-fg: #b2bbd6;
+  --project-notes-fg: #cdd6f0;
+  --back-link-fg: #b2bbd6;
+  --author-bg: #0a0f22;
+  --author-border: rgba(143, 168, 255, 0.22);
+  --playbook-border: rgba(143, 168, 255, 0.22);
+  --playbook-summary: #e7ebf7;
+  --playbook-marker: #8fa8ff;
+
+  /* Clock & evidence rail */
+  --clock-bg: #080c1b;
+  --clock-border: rgba(143, 168, 255, 0.24);
+  --clock-caption: #b2bbd6;
+  --clock-divider: rgba(143, 168, 255, 0.16);
+  --clock-btn-border: rgba(143, 168, 255, 0.28);
+  --evidence-bg: #080c1b;
+  --evidence-border: rgba(143, 168, 255, 0.24);
+  --evidence-track-fail: rgba(255, 138, 163, 0.48);
+  --evidence-btn-border: rgba(143, 168, 255, 0.28);
+  --evidence-btn-fg: #dbe3fa;
+  --evidence-btn-hover: rgba(143, 168, 255, 0.18);
+  --evidence-rail-idle: rgba(143, 168, 255, 0.22);
+
+  /* Cards */
+  --card-bg: rgba(10, 15, 34, 0.86);
+  --card-border: rgba(143, 168, 255, 0.2);
+  --card-hover-border: rgba(179, 196, 255, 0.48);
+  --card-active-border: #a3b8ff;
+  --card-active-bg: rgba(16, 24, 54, 0.94);
+  --card-active-glow: rgba(143, 168, 255, 0.16);
+
+  /* Atmospheric primitives & canopy fallbacks */
+  --rain-color: rgba(163, 184, 255, 0.16);
+  --deer-color: #b3c4ff;
+  --deer-glow: rgba(143, 168, 255, 0.35);
+  --lost-signal-fg: #b2bbd6;
+  --grain-opacity: 0.025;
+  --seams-opacity: 0.22;
+  --seams-color: rgba(143, 168, 255, 0.12);
+  --canopy-caption: #9ca7ca;
+  --canopy-branch: #2b3869;
+  --canopy-leaf-1: #161f42;
+  --canopy-leaf-2: #1f2b59;
+  --canopy-leaf-3: #2d3e7a;
+  --canopy-leaf-4: #445aa6;
+  --canopy-leaf-stroke: rgba(179, 196, 255, 0.28);
+  --canopy-fruit: #b3c4ff;
+  --canopy-fruit-glow: rgba(163, 184, 255, 0.55);
+}
+
+/* Restrained distant starfield pinpoints */
+html[data-theme="midnight"] .theme-atmosphere {
+  display: block;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(1px 1px at 9% 16%, rgba(231, 235, 247, 0.72) 0, transparent 100%),
+    radial-gradient(1px 1px at 22% 38%, rgba(179, 196, 255, 0.58) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 39% 11%, rgba(255, 255, 255, 0.65) 0, transparent 100%),
+    radial-gradient(1px 1px at 54% 27%, rgba(143, 168, 255, 0.52) 0, transparent 100%),
+    radial-gradient(1px 1px at 71% 14%, rgba(231, 235, 247, 0.62) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 32%, rgba(179, 196, 255, 0.58) 0, transparent 100%),
+    radial-gradient(1px 1px at 15% 68%, rgba(231, 235, 247, 0.46) 0, transparent 100%),
+    radial-gradient(1px 1px at 34% 83%, rgba(143, 168, 255, 0.44) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 64% 72%, rgba(255, 255, 255, 0.5) 0, transparent 100%),
+    radial-gradient(1px 1px at 83% 81%, rgba(231, 235, 247, 0.54) 0, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+html[data-theme="midnight"] .theme-atmosphere::before,
+html[data-theme="midnight"] .theme-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+html[data-theme="midnight"] .theme-atmosphere::before {
+  background-image:
+    radial-gradient(1px 1px at 17% 24%, rgba(255, 255, 255, 0.62) 0, transparent 100%),
+    radial-gradient(1px 1px at 47% 44%, rgba(179, 196, 255, 0.52) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 76% 49%, rgba(231, 235, 247, 0.58) 0, transparent 100%),
+    radial-gradient(1px 1px at 92% 64%, rgba(143, 168, 255, 0.48) 0, transparent 100%),
+    radial-gradient(1px 1px at 28% 57%, rgba(231, 235, 247, 0.44) 0, transparent 100%);
+  animation: midnight-starlight-twinkle 9s ease-in-out infinite;
+}
+
+html[data-theme="midnight"] .theme-atmosphere::after {
+  background-image:
+    radial-gradient(1px 1px at 6% 46%, rgba(179, 196, 255, 0.48) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 61% 9%, rgba(255, 255, 255, 0.58) 0, transparent 100%),
+    radial-gradient(1px 1px at 94% 19%, rgba(231, 235, 247, 0.54) 0, transparent 100%),
+    radial-gradient(1px 1px at 49% 89%, rgba(179, 196, 255, 0.45) 0, transparent 100%),
+    radial-gradient(1px 1px at 74% 91%, rgba(231, 235, 247, 0.42) 0, transparent 100%);
+  animation: midnight-starlight-twinkle 12s ease-in-out infinite reverse;
+}
+
+@keyframes midnight-starlight-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="midnight"] .theme-atmosphere,
+  html[data-theme="midnight"] .theme-atmosphere::before,
+  html[data-theme="midnight"] .theme-atmosphere::after {
+    animation: none !important;
+  }
+}
