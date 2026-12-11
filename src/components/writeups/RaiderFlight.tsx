@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useTheme } from "@/components/ui/ThemeProvider";
 import type { ThemeId } from "@/config/theme-types";
 
 const IMAGE_SIZES =
   "(max-width: 700px) 34px, (max-width: 900px) 76px, (max-width: 1480px) 124px, 190px";
+const MOBILE_QUERY = "(max-width: 700px), (max-width: 1100px) and (hover: none) and (pointer: coarse)";
 
 type AccessoryLayers = {
   back?: ReactNode;
@@ -329,47 +330,59 @@ function renderThemeAccessories(theme: Exclude<ThemeId, "forest">): AccessoryLay
 
 export function RaiderFlight() {
   const { theme } = useTheme();
-  const [progress, setProgress] = useState(0);
+  const flightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const mobile = window.matchMedia(MOBILE_QUERY);
+    const flight = flightRef.current;
+    const article = document.getElementById("writeup-content");
+    if (!flight || !article) return;
+
     let frame = 0;
+    let previousProgress = -1;
     const update = () => {
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
-        const article = document.getElementById("writeup-content");
-        if (!article) return;
-
+        if (document.documentElement.classList.contains("reader-mode")) return;
         const articleTop = article.getBoundingClientRect().top + window.scrollY;
         const travel = Math.max(1, article.offsetHeight - window.innerHeight * 0.55);
         const position = window.scrollY - articleTop + window.innerHeight * 0.12;
-        const next = Math.min(100, Math.max(0, Math.round((position / travel) * 100)));
-        setProgress((current) => (current === next ? current : next));
+        const progress = Math.min(100, Math.max(0, Math.round((position / travel) * 100)));
+        if (progress === previousProgress) return;
+        previousProgress = progress;
+        const cycle = (1 - Math.cos((progress / 100) * Math.PI * 4)) / 2;
+        flight.style.setProperty("--raider-flight-y", `${8 + cycle * 46}vh`);
       });
     };
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
+    function stopTracking() {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+    }
+
+    function syncTracking() {
+      stopTracking();
+      if (mobile.matches) return;
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+    }
+
+    syncTracking();
+    mobile.addEventListener("change", syncTracking);
+    return () => {
+      stopTracking();
+      mobile.removeEventListener("change", syncTracking);
     };
   }, []);
 
-  const verticalCycle = (1 - Math.cos((progress / 100) * Math.PI * 4)) / 2;
-  const top = 8 + verticalCycle * 46;
   const isForest = theme === "forest";
   const accessories = isForest ? null : renderThemeAccessories(theme);
 
   return (
     <div className="raider-flight-track" aria-hidden="true">
-      <div
-        className="raider-flight"
-        style={{
-          top: `${top}vh`,
-        }}
-      >
+      <div className="raider-flight" ref={flightRef}>
         {isForest ? (
           <Image
             className="raider-flight-image"

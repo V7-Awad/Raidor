@@ -256,6 +256,14 @@ html[data-theme="snow"] .theme-atmosphere::after {
   animation: snow-drift-far 34s linear infinite;
 }
 
+@media (max-width: 700px), (max-width: 1100px) and (hover: none) and (pointer: coarse) {
+  html[data-theme="snow"] .theme-atmosphere::before,
+  html[data-theme="snow"] .theme-atmosphere::after {
+    animation: none;
+    will-change: auto;
+  }
+}
+
 @keyframes snow-drift {
   from {
     transform: translate3d(0, 0, 0);

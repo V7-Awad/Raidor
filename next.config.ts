@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    imageSizes: [32, 48, 64, 96, 128, 132, 256, 264, 384],
+    imageSizes: [32, 48, 64, 96, 128, 132, 144, 198, 256, 264, 384],
   },
   async redirects() {
     return [{ source: "/contact", destination: "/about#connect", permanent: true }];

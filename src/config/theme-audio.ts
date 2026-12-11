@@ -11,15 +11,15 @@ export const THEME_AUDIO: Record<ThemeId, ThemeAudioTrack> = {
     label: "Winter ambience",
   },
   snow: {
-    src: "/audio/themes/snow.wav",
+    src: "/audio/themes/snow.mp3",
     label: "Snowy winter wind ambience",
   },
   halloween: {
-    src: "/audio/themes/halloween.wav",
+    src: "/audio/themes/halloween.mp3",
     label: "Halloween twilight ambience",
   },
   ocean: {
-    src: "/audio/themes/ocean.wav",
+    src: "/audio/themes/ocean.mp3",
     label: "Abyssal ocean waves ambience",
   },
   desert: {
@@ -27,15 +27,15 @@ export const THEME_AUDIO: Record<ThemeId, ThemeAudioTrack> = {
     label: "Desert night wind ambience",
   },
   neon: {
-    src: "/audio/themes/neon.wav",
+    src: "/audio/themes/neon.mp3",
     label: "Neon synth night ambience",
   },
   terminal: {
-    src: "/audio/themes/terminal.wav",
+    src: "/audio/themes/terminal.mp3",
     label: "Cybersecurity terminal reading ambience",
   },
   ember: {
-    src: "/audio/themes/ember.wav",
+    src: "/audio/themes/ember.mp3",
     label: "Smoldering ember hearth ambience",
   },
   midnight: {

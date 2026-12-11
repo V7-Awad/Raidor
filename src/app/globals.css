@@ -209,13 +209,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .grain {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   pointer-events: none;
   z-index: 5;
   opacity: var(--grain-opacity);
   background-image: url("/brand/grain-v2.webp");
   background-size: 256px 256px;
-  animation: grain 0.18s steps(2) infinite;
 }
 .seams {
   position: fixed;
@@ -242,11 +241,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: none;
 }
 
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  50% { transform: translate(1%, -1%); }
-  100% { transform: translate(-1%, 1%); }
-}
 @keyframes intro { to { opacity: 0; visibility: hidden; } }
 @keyframes eyes-open { from { transform: scaleY(0.05); } to { transform: scaleY(1); } }
 
@@ -510,7 +504,6 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .grain { animation: none; }
   .ring-canvas { display: none; }
   .rings-static { opacity: 0.45; }
 }
@@ -768,11 +761,13 @@ html[data-theme]:not([data-theme="forest"]) .treeline-forest { visibility: hidde
 }
 .raider-flight {
   position: absolute;
+  top: 0;
   left: calc(100vw - var(--raider-flight-width) - var(--raider-flight-edge));
   width: var(--raider-flight-width);
   height: auto;
-  transition: top 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: top;
+  transform: translateY(var(--raider-flight-y, 8vh));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
 }
 .raider-flight-image {
   display: block;

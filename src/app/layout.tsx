@@ -20,7 +20,7 @@ import "@/styles/themes-raider.css";
 
 const syne = Syne({ subsets: ["latin"], weight: ["700"], variable: "--font-syne", display: "swap" });
 const newsreader = Newsreader({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"], variable: "--font-newsreader", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-jetbrains", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-jetbrains", display: "swap", preload: false });
 
 export const metadata: Metadata = { metadataBase: new URL(siteConfig.url), title: { default: siteConfig.name, template: `%s — ${siteConfig.name}` }, description: siteConfig.tagline, icons: { icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }, { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" }], apple: "/brand/apple-touch-icon.png" }, openGraph: { type: "website", siteName: siteConfig.name, title: siteConfig.name, description: siteConfig.tagline, images: ["/brand/og-default.png?v=3"] }, twitter: { card: "summary_large_image", title: siteConfig.name, description: siteConfig.tagline, images: ["/brand/og-default.png?v=3"] }, robots: { index: true, follow: true } };
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
