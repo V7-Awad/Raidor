@@ -33,7 +33,7 @@
   --control-hover-border: var(--bone);
   --control-active-fg: #e6ffd2;
   --control-active-border: #a1c089;
-  --menu-backdrop: rgba(0, 0, 0, 0.34);
+  --menu-backdrop: rgba(0, 0, 0, 0.88);
   --note-bg: #0c130e;
   --note-border: #52634b;
   --note-fg: #cbd8c2;
@@ -278,7 +278,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .menu-overlay {
   position: fixed;
   inset: 0;
-  background: transparent;
+  background: var(--menu-backdrop);
   z-index: 32;
   display: grid;
   place-items: center;
@@ -287,17 +287,21 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: clamp(52px, 11svh, 80px) 20px clamp(16px, 4svh, 32px);
   animation: menu-in 0.25s ease-out;
 }
-.menu-overlay::before {
-  content: "";
+.menu-panel, .menu-close { z-index: 1; }
+.menu-nav-status {
   position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: var(--menu-backdrop);
-  backdrop-filter: blur(128px);
-  -webkit-backdrop-filter: blur(128px);
+  z-index: 29;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bone);
+  font: 12px/1.5 var(--font-code);
   pointer-events: none;
 }
-.menu-panel, .menu-close { z-index: 1; }
 .menu-close {
   position: fixed;
   top: 12px;
@@ -911,8 +915,6 @@ html[data-theme]:not([data-theme="forest"]) .treeline-forest { visibility: hidde
   font: 12px var(--font-code);
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-body > main { transition: filter 0.22s ease; }
-body.menu-open > main { filter: blur(10px); }
 .reader-mode-toggle:hover, .reader-mode-toggle[aria-pressed="true"] {
   background: var(--reader-active-bg);
   border-color: var(--reader-active-border);

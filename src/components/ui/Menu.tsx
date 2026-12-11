@@ -1,13 +1,77 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
 
-const links = [["Home", "/"], ["Write-ups", "/writeups"], ["Playbooks", "/playbooks"], ["Projects", "/projects"], ["Themes", "/themes"], ["About", "/about"]];
+const links = [
+  { label: "Home", href: "/", prefetch: false },
+  { label: "Write-ups", href: "/writeups", prefetch: true },
+  { label: "Playbooks", href: "/playbooks", prefetch: false },
+  { label: "Projects", href: "/projects", prefetch: true },
+  { label: "Themes", href: "/themes", prefetch: true },
+  { label: "About", href: "/about", prefetch: true },
+];
+
 export function Menu() {
-  const [open, setOpen] = useState(false); const trigger = useRef<HTMLButtonElement>(null); const firstLink = useRef<HTMLAnchorElement>(null);
-  useEffect(() => { if (open) firstLink.current?.focus(); }, [open]);
-  useEffect(() => { document.body.classList.toggle("menu-open", open); return () => document.body.classList.remove("menu-open"); }, [open]);
-  useEffect(() => { const key = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); } if (open && event.key === "Tab") { const anchors = [...document.querySelectorAll<HTMLAnchorElement>(".menu-panel a")]; if (event.shiftKey && document.activeElement === anchors[0]) { event.preventDefault(); anchors.at(-1)?.focus(); } else if (!event.shiftKey && document.activeElement === anchors.at(-1)) { event.preventDefault(); anchors[0]?.focus(); } } }; window.addEventListener("keydown", key); return () => window.removeEventListener("keydown", key); }, [open]);
-  return <><button ref={trigger} className="menu-trigger" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><span className="menu-bars" aria-hidden="true"><i/><i/><i/></span></button>{open && <div className="menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu"><button className="menu-close" onClick={() => { setOpen(false); trigger.current?.focus(); }} aria-label="Close navigation">×</button><nav className="menu-panel">{links.map(([label, href], i) => <Link key={href} href={href} prefetch={false} ref={i === 0 ? firstLink : undefined} onClick={() => setOpen(false)}>{label}</Link>)}</nav></div>}</>;
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [pending, startTransition] = useTransition();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const firstLink = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    firstLink.current?.focus();
+
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const controls = dialog.current?.querySelectorAll<HTMLElement>("button, a[href]");
+      if (!controls?.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [open]);
+
+  return (
+    <>
+      <button ref={trigger} type="button" className="menu-trigger" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}>
+        <span className="menu-bars" aria-hidden="true"><i/><i/><i/></span>
+      </button>
+      {pending && <span className="menu-nav-status" role="status">Loading page…</span>}
+      {open && (
+        <div ref={dialog} className="menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <button type="button" className="menu-close" aria-label="Close navigation" onClick={() => {
+            setOpen(false);
+            trigger.current?.focus();
+          }}>×</button>
+          <nav className="menu-panel">
+            {links.map(({ label, href, prefetch }, index) => (
+              <Link key={href} href={href} prefetch={prefetch} ref={index === 0 ? firstLink : undefined} onNavigate={event => {
+                event.preventDefault();
+                setOpen(false);
+                startTransition(() => router.push(href));
+              }}>{label}</Link>
+            ))}
+          </nav>
+        </div>
+      )}
+    </>
+  );
 }
