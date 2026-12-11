@@ -4,13 +4,20 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
 import Fuse from "fuse.js";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { formatDate, publishedPosts, templatePosts, readingTime } from "@/lib/posts";
+import type { Post } from "@/lib/posts";
 
 const categories = ["ctf", "lab", "research", "note"] as const;
 const difficulties = ["easy", "medium", "hard"] as const;
 type Filters = { q: string; tag: string; category: string; difficulty: string };
+export type ArchiveEntry = Pick<Post, "title" | "slug" | "date" | "summary" | "tags" | "category" | "difficulty"> & {
+  dateLabel: string;
+  minutes: number;
+};
 
-export function Archive() {
+export function Archive({ publishedPosts, templatePosts }: {
+  publishedPosts: ArchiveEntry[];
+  templatePosts: ArchiveEntry[];
+}) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -24,6 +31,11 @@ export function Archive() {
 
   const showingTemplates = filters.tag === "sample" || searchParams.get("templates") === "1";
   const posts = showingTemplates ? templatePosts : publishedPosts;
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("q") ?? "";
+    if (searchRef.current && searchRef.current.value !== query) searchRef.current.value = query;
+  }, [filters.q]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -55,7 +67,12 @@ export function Archive() {
     if (showingTemplates && next.tag !== "sample") params.set("templates", "1");
     if (next.category) params.set("category", next.category);
     if (next.difficulty) params.set("difficulty", next.difficulty);
-    router.replace(`${pathname}${params.size ? `?${params}` : ""}`, { scroll: false });
+    const url = `${pathname}${params.size ? `?${params}` : ""}`;
+    if (Object.keys(changes).length === 1 && changes.q !== undefined) {
+      window.history.replaceState(null, "", url);
+    } else {
+      router.replace(url, { scroll: false });
+    }
   };
 
   const categoryCount = (category: string) => posts.filter((post) => post.category === category).length;
@@ -63,7 +80,7 @@ export function Archive() {
 
   return <div className="archive">
     <label className="search-label" htmlFor="search">Search write-ups <kbd>/</kbd></label>
-    <input ref={searchRef} id="search" className="search" value={filters.q} placeholder="Title, summary, or tag…" onChange={(event) => update({ q: event.target.value })}/>
+    <input ref={searchRef} id="search" className="search" defaultValue={filters.q} placeholder="Title, summary, or tag…" onChange={(event) => update({ q: event.target.value })}/>
 
     <details><summary>Filters ({[filters.category, filters.difficulty, filters.tag].filter(Boolean).length} active)</summary>
     <div className="archive-filter-group" aria-label="Filter by type">
@@ -91,8 +108,8 @@ export function Archive() {
     <p><Link href={showingTemplates ? "/writeups" : "/writeups?tag=sample"}>{showingTemplates ? "Back to write-ups" : "Browse lab templates"} →</Link></p>
     <p className="result-count" aria-live="polite">{shown.length} write-ups shown</p>
     {shown.length ? <div className="post-list">{shown.map((post) => <article className="post-row" key={post.slug}>
-      <time dateTime={post.date}>{formatDate(post.date)}</time><div>
-        <h2><Link href={`/writeups/${post.slug}`} prefetch={false}>{post.title}</Link></h2><p>{post.summary}</p><p>{readingTime(post)} min read{post.difficulty && ` · ${post.difficulty}`}</p>
+      <time dateTime={post.date}>{post.dateLabel}</time><div>
+        <h2><Link href={`/writeups/${post.slug}`} prefetch={false}>{post.title}</Link></h2><p>{post.summary}</p><p>{post.minutes} min read{post.difficulty && ` · ${post.difficulty}`}</p>
         <div className="post-tags">{post.tags.map((tag) => <button key={tag} onClick={() => update({ tag })}>{tag}</button>)}</div>
       </div><span className="row-mark" aria-hidden="true">↗</span>
     </article>)}</div> : <div className="empty-state"><p>No write-ups match. Clear the filters to see all.</p><button className="text-button" onClick={() => update({ q: "", tag: "", category: "", difficulty: "" })}>Clear filters</button></div>}
