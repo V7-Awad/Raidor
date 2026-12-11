@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 
 const links = [
-  { label: "Home", href: "/", prefetch: false },
+  { label: "Home", href: "/", prefetch: true },
   { label: "Write-ups", href: "/writeups", prefetch: true },
-  { label: "Playbooks", href: "/playbooks", prefetch: false },
+  { label: "Playbooks", href: "/playbooks", prefetch: "auto" },
   { label: "Projects", href: "/projects", prefetch: true },
   { label: "Themes", href: "/themes", prefetch: true },
   { label: "About", href: "/about", prefetch: true },
-];
+] as const;
 
 export function Menu() {
   const router = useRouter();

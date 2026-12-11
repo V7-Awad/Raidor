@@ -21,7 +21,8 @@ export function proxy(request: NextRequest) {
   if (isDocument && !request.headers.has("rsc") && ["GET", "HEAD"].includes(request.method)) {
     response.headers.set("Cache-Control", "private, no-cache, max-age=0, must-revalidate");
   }
-  if (selected && request.method === "GET" && !request.headers.has("next-router-prefetch") && !request.headers.has("purpose")) {
+  if (selected && isDocument && request.method === "GET" && !request.headers.has("rsc")
+    && !request.headers.has("next-router-prefetch") && !request.headers.has("purpose")) {
     response.cookies.set("raider-feature", selected, { path: "/", sameSite: "lax", httpOnly: true, secure: useHttps });
   }
   if (useHttps) response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
