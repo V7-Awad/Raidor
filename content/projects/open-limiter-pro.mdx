@@ -1,0 +1,26 @@
+---
+title: "OpenLimiter Pro"
+summary: "Windows bandwidth controller pairing a local token-bucket download proxy with headless Windows NetQoS upload shaping and live telemetry."
+stack: ["Python", "Windows QoS", "Desktop UI"]
+links: ["https://github.com/V7-Awad/Open-Limiter-Pro"]
+status: "Published"
+---
+
+## Architecture and traffic path
+
+**OpenLimiter Pro** enforces shared download and upload throughput caps on Windows 10/11 (64-bit) without requiring a custom kernel filter driver.
+
+- **Download throttling (`127.0.0.1:8899`)**: Routes HTTP/HTTPS download traffic through a local token-bucket proxy for applications that respect Windows system proxy settings.
+- **Upload shaping**: Applies Windows NetQoS policies headlessly to cap outbound bandwidth without spawning visible PowerShell or console windows.
+- **Explicit boundary**: Because downloads rely on the Windows system proxy rather than a NDIS filter driver, applications that ignore system proxy settings bypass the download cap; per-application NetLimiter-style rules are outside its current design.
+
+## Telemetry and unit parity
+
+The desktop interface reads throughput once per second and renders animated vector sparklines alongside dual-unit readouts:
+
+- **1:1 speed matching**: Supports `Mbps` (aligned with Speedtest and Fast.com measurements), `MB/s` (aligned with browser and download-manager transfer rates), and `KB/s` for fine-grained limits.
+- **Preset and custom profiles**: Quick presets (`1`, `2`, `4`, `8`, `16 Mbps`) plus independent toggles for download and upload limits.
+
+## Clean lifecycle and packaging
+
+System proxy and NetQoS policies are automatically reverted when exiting the application (or via the notification-area **Exit** action when tray mode is enabled). Source execution uses `main.py` / `run.bat`, and standalone Windows binaries can be bundled with PyInstaller.

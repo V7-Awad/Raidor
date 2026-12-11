@@ -1,0 +1,20 @@
+---
+title: "Hummus"
+summary: "Self-hosted Go and Next.js autonomous security-testing platform pairing a planner/worker runtime with linked asset and exploration graphs."
+stack: ["Go", "Next.js", "PostgreSQL", "AI Security"]
+links: ["https://github.com/V7-Awad/Hummus"]
+status: "Active"
+---
+
+## Dual-graph planner and worker architecture
+
+**Hummus** is a self-hosted, model-agnostic multi-agent testing platform packaged as a single Go binary with an embedded Next.js UI and PostgreSQL persistence (`HUMUS_*` runtime configuration, local UI on port `8787`).
+
+- **Planner and worker loop**: Rather than wrapping a chat interface around a single scanner, a planner decomposes engagement objectives into discrete intents dispatched to worker agents executing real tools, writing observations back into two linked graphs.
+- **Asset graph vs. exploration graph**: One graph records what exists across the target surface; the second per-task exploration graph tracks what was tested, why it ran, and what evidence it produced, bound by shared anchors.
+
+## Evidence capture and safety guardrails
+
+- **Traffic-backed findings**: Includes a recording MITM proxy (`intercept/`, `traffic/`) and companion browser extension (`extension/`) so findings, quotes, and retests link directly to captured HTTP requests and responses.
+- **Autonomy brakes**: Enforces human-in-the-loop approval gates, argv-prefix command controls, explicit scope and deny lists, token and turn budgets, a target noise governor, and prompt-injection framing around untrusted tool output (`guard/`, `hardening/`).
+- **Multi-provider rotation**: Supports Anthropic/OpenAI-compatible endpoints and local Ollama instances with ordered LLM profile fallback and concurrent worker provider rotation (`llmpool/`, `llmrec/`).

@@ -1,5 +1,19 @@
 [
   {
+    "title": "Arduino Ultrasonic Radar System",
+    "summary": "Arduino Uno/Nano proximity detector combining an HC-SR04 sensor, I2C 16×2 LCD readout, four-zone LED indicators, and a distance-mapped buzzer.",
+    "stack": [
+      "C++",
+      "Arduino",
+      "Embedded"
+    ],
+    "links": [
+      "https://github.com/V7-Awad/Arduino-Ultrasonic-Radar-System"
+    ],
+    "status": "Published",
+    "slug": "arduino-ultrasonic-radar-system"
+  },
+  {
     "title": "CTF Field Notes",
     "summary": "Inside the publishing notebook. Follow a timestamp investigation from a Markdown heading to a searchable case file.",
     "stack": [
@@ -10,6 +24,21 @@
     "links": [],
     "status": "Live",
     "slug": "ctf-field-notes"
+  },
+  {
+    "title": "Gauss Studio",
+    "summary": "Windows desktop application for exact, step-by-step Gaussian and Gauss–Jordan elimination with rational arithmetic and OCR-assisted equation import.",
+    "stack": [
+      "Python",
+      "PyMuPDF",
+      "Tesseract OCR",
+      "Windows Desktop"
+    ],
+    "links": [
+      "https://github.com/V7-Awad/gauss-studio"
+    ],
+    "status": "Published",
+    "slug": "gauss-studio"
   },
   {
     "title": "Header Lantern",
@@ -23,6 +52,21 @@
     "slug": "header-lantern"
   },
   {
+    "title": "Hummus",
+    "summary": "Self-hosted Go and Next.js autonomous security-testing platform pairing a planner/worker runtime with linked asset and exploration graphs.",
+    "stack": [
+      "Go",
+      "Next.js",
+      "PostgreSQL",
+      "AI Security"
+    ],
+    "links": [
+      "https://github.com/V7-Awad/Hummus"
+    ],
+    "status": "Active",
+    "slug": "hummus"
+  },
+  {
     "title": "Linux Lab Toolkit",
     "summary": "A design notebook for comparing a service's intended permissions with its running state.",
     "stack": [
@@ -34,6 +78,20 @@
     "slug": "linux-lab-toolkit"
   },
   {
+    "title": "OpenLimiter Pro",
+    "summary": "Windows bandwidth controller pairing a local token-bucket download proxy with headless Windows NetQoS upload shaping and live telemetry.",
+    "stack": [
+      "Python",
+      "Windows QoS",
+      "Desktop UI"
+    ],
+    "links": [
+      "https://github.com/V7-Awad/Open-Limiter-Pro"
+    ],
+    "status": "Published",
+    "slug": "open-limiter-pro"
+  },
+  {
     "title": "Pocket Lab Journal",
     "summary": "A notebook design for separating an observation from the conclusion it supports.",
     "stack": [
@@ -43,5 +101,19 @@
     "links": [],
     "status": "Design note",
     "slug": "pocket-lab-journal"
+  },
+  {
+    "title": "Ransomware Simulator",
+    "summary": "Academic C# WinForms simulator modeling ransomware locking and key-gated recovery inside a strictly isolated dummy directory.",
+    "stack": [
+      "C#",
+      ".NET",
+      "Windows Forms"
+    ],
+    "links": [
+      "https://github.com/V7-Awad/RanSim"
+    ],
+    "status": "Published",
+    "slug": "ransim"
   }
 ]

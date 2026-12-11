@@ -1098,7 +1098,408 @@ html.reader-mode .replay-frame { animation: none; }
 .playbooks ol { padding-inline-start: 1.6em; }
 .playbooks li { padding: 4px 0 8px 0.4em; }
 .playbooks li::marker { color: var(--playbook-marker); font: 14px var(--font-code); }
-.playbooks details h2 { font: 1.15rem var(--font-display); margin: 24px 0 0; }
+.playbooks details :is(h2, h3) { font: 1.15rem var(--font-display); margin: 24px 0 0; }
+
+.ai-red-teaming {
+  margin-top: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  max-width: 78ch;
+  min-width: 0;
+}
+.ai-red-teaming > h2 { margin: 0 0 12px; }
+.ai-rt-lede { margin: 0 0 26px; max-width: 65ch; color: var(--text-soft); }
+.ai-red-teaming .ai-rt-part {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border-top: 1px solid var(--playbook-border);
+}
+.ai-red-teaming .ai-rt-part:last-of-type {
+  border-bottom: 1px solid var(--playbook-border);
+}
+.ai-red-teaming .ai-rt-part-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 4px;
+  list-style: none;
+  cursor: pointer;
+}
+.ai-red-teaming .ai-rt-part-summary::-webkit-details-marker { display: none; }
+.ai-red-teaming .ai-rt-part-summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.ai-rt-part-title {
+  min-width: 0;
+  font: 700 1.2rem/1.35 var(--font-display);
+  color: var(--accent-strong);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  transition: color 0.16s ease;
+}
+.ai-red-teaming .ai-rt-part-summary:hover .ai-rt-part-title,
+.ai-red-teaming .ai-rt-part[open] > .ai-rt-part-summary .ai-rt-part-title {
+  color: var(--eye);
+}
+.ai-rt-part-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.ai-rt-part-count {
+  padding: 3px 10px;
+  border: 1px solid var(--tag-border);
+  border-radius: 999px;
+  font: 12px/1.4 var(--font-code);
+  color: var(--playbook-marker);
+  white-space: nowrap;
+}
+.ai-rt-part-chevron {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--playbook-marker);
+}
+.ai-rt-part-chevron::before,
+.ai-rt-part-chevron::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.ai-rt-part-chevron::before { width: 12px; height: 1.5px; }
+.ai-rt-part-chevron::after { width: 1.5px; height: 12px; }
+.ai-red-teaming .ai-rt-part[open] > .ai-rt-part-summary .ai-rt-part-chevron::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleY(0);
+}
+.ai-rt-part-lessons {
+  margin: 0 0 18px 6px;
+  padding-inline-start: 18px;
+  border-inline-start: 1px solid var(--line);
+}
+.ai-red-teaming .ai-rt-lesson {
+  max-width: 100%;
+  min-width: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.ai-red-teaming .ai-rt-lesson:first-child { border-top: 0; padding-top: 8px; }
+.ai-red-teaming .ai-rt-lesson:last-child { padding-bottom: 6px; }
+.ai-red-teaming .ai-rt-lesson-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  min-width: 0;
+  list-style: none;
+  font: 1.35rem/1.4 var(--font-body);
+}
+.ai-red-teaming .ai-rt-lesson-summary::-webkit-details-marker { display: none; }
+.ai-rt-lesson-num {
+  margin-inline-end: 10px;
+  font: 13px/1 var(--font-code);
+  color: var(--playbook-marker);
+}
+.ai-rt-lesson-body {
+  margin-top: 16px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.ai-rt-lesson-overview { margin: 0 0 18px; color: var(--text-soft); font-style: italic; }
+.ai-rt-lesson-body p { margin: 0 0 14px; }
+.ai-rt-lesson-body :is(h4, h5, h6) {
+  margin: 24px 0 10px;
+  font-family: var(--font-display);
+  line-height: 1.3;
+  color: var(--playbook-summary);
+}
+.ai-rt-h2 { font-size: 1.15rem; }
+.ai-rt-h3 { font-size: 1.02rem; color: var(--accent); }
+.ai-rt-h4 { font-size: 0.95rem; color: var(--text-soft); }
+.ai-rt-ul { padding-inline-start: 1.5em; margin: 0 0 16px; }
+.ai-rt-lesson-body ol { margin: 0 0 16px; }
+.ai-rt-dl { margin: 16px 0 20px; border-top: 1px solid var(--line); }
+.ai-rt-dl-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 8px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ai-rt-dl dt {
+  font: 14px/1.5 var(--font-code);
+  color: var(--playbook-summary);
+  overflow-wrap: anywhere;
+}
+.ai-rt-dl dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-body-muted);
+  overflow-wrap: anywhere;
+}
+.ai-rt-callout {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--callout-border);
+  border-left: 3px solid var(--callout-accent);
+  background: var(--callout-bg);
+  color: var(--callout-fg);
+}
+.ai-rt-callout-title {
+  display: block;
+  margin-bottom: 6px;
+  font: 700 14px/1.4 var(--font-code);
+  color: var(--accent-strong);
+}
+.ai-rt-callout p { margin: 0; }
+.ai-rt-code { margin: 20px 0; max-width: 100%; overflow: hidden; }
+.ai-rt-code pre {
+  margin: 0;
+  padding: 16px;
+  max-width: 100%;
+  overflow-x: auto;
+  font: 14px/1.6 var(--font-code);
+  white-space: pre;
+}
+.ai-rt-code code { font-family: var(--font-code); background: transparent; padding: 0; }
+.ai-rt-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid var(--line);
+}
+.ai-rt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.ai-rt-table th,
+.ai-rt-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.ai-rt-table th {
+  background: var(--code-header-bg);
+  color: var(--playbook-summary);
+  font: 13px/1.4 var(--font-code);
+  border-bottom: 1px solid var(--playbook-border);
+}
+.ai-rt-table tbody tr:last-child td { border-bottom: 0; }
+
+.pb-hub,
+.pb-directory {
+  margin-top: 48px;
+}
+.pb-hub-panel {
+  padding-top: 6px;
+  padding-bottom: 18px;
+  min-width: 0;
+}
+.pb-hub-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pb-hub-desc {
+  margin: 0 0 14px;
+  max-width: 65ch;
+  color: var(--text-soft);
+  font-size: 0.98rem;
+}
+.pb-hub-intro .pb-hub-desc { margin-bottom: 0; }
+.pb-hub-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  min-width: 0;
+}
+.pb-hub-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.pb-hub-search {
+  flex: 1 1 240px;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--input-border);
+  border-radius: 0;
+  background: var(--input-bg);
+  color: var(--bone);
+  font: 0.94rem/1.4 var(--font-body);
+}
+.pb-hub-search::placeholder { color: var(--text-dim); }
+.pb-hub-search:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.pb-hub-filter-count {
+  flex: 0 0 auto;
+  font: 12px/1.4 var(--font-code);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.pb-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+.pb-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  transition: border-color 0.16s ease;
+}
+.pb-hub-card:hover { border-color: var(--card-hover-border); }
+.pb-hub-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ai-red-teaming .pb-hub-card-title {
+  margin: 0;
+  font: 700 1.02rem/1.35 var(--font-display);
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
+}
+.pb-hub-meta {
+  font: 12px/1.4 var(--font-code);
+  color: var(--playbook-marker);
+  overflow-wrap: anywhere;
+}
+.pb-hub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pb-hub-tag,
+.pb-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--tag-border);
+  font: 11px/1.4 var(--font-code);
+  color: var(--tag-fg);
+  text-transform: lowercase;
+}
+.pb-hub-tag-warn {
+  border-color: var(--case-sample-border);
+  color: var(--case-sample-fg);
+}
+.pb-hub-card-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-body-muted);
+  overflow-wrap: anywhere;
+}
+.pb-hub-features {
+  margin: 2px 0 0;
+  padding-inline-start: 1.2em;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.pb-hub-features li {
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+.pb-hub-features li::marker { color: var(--playbook-marker); }
+.pb-hub-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.pb-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--control-fg);
+  font: 12px/1.4 var(--font-code);
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.pb-hub-link:hover {
+  border-color: var(--control-hover-border);
+  color: var(--eye);
+}
+.pb-hub-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.pb-hub-empty {
+  margin: 12px 0 4px;
+  color: var(--text-dim);
+  font: 14px/1.5 var(--font-code);
+}
+.pb-dir-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pb-dir-num {
+  font: 12px/1 var(--font-code);
+  color: var(--playbook-marker);
+}
+.pb-dir-kind {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.pb-dir-host {
+  margin: -4px 0 0;
+  font: 12px/1.4 var(--font-code);
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .playbooks summary { font-size: 1.3rem; }
+  .ai-red-teaming { margin-top: 24px; padding-top: 24px; }
+  .ai-red-teaming .ai-rt-part-summary { padding: 16px 0; gap: 12px; }
+  .ai-rt-part-title { font-size: 1.05rem; }
+  .ai-rt-part-meta { gap: 8px; }
+  .ai-rt-part-count { padding: 2px 8px; font-size: 11px; }
+  .ai-rt-part-lessons { margin: 0 0 14px 2px; padding-inline-start: 12px; }
+  .ai-red-teaming .ai-rt-lesson { padding: 14px 0; }
+  .ai-red-teaming .ai-rt-lesson-summary { align-items: flex-start; font-size: 1.15rem; }
+  .ai-rt-dl-row { grid-template-columns: 1fr; gap: 4px; }
+  .ai-rt-table { font-size: 0.88rem; }
+  .ai-rt-table th,
+  .ai-rt-table td { padding: 8px 10px; }
+  .ai-rt-code pre { padding: 12px; font-size: 13px; }
+  .pb-hub,
+  .pb-directory { margin-top: 36px; }
+  .pb-hub-toolbar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .pb-hub-grid { grid-template-columns: 1fr; gap: 12px; }
+  .pb-hub-card { padding: 14px; }
+}
 
 .forest-audio { position: fixed; top: 16px; left: 16px; z-index: 24; }
 .forest-audio button, .forest-audio small { background: var(--control-bg); color: var(--control-fg); font: 12px/1.4 var(--font-code); }

@@ -1,0 +1,26 @@
+---
+title: "Gauss Studio"
+summary: "Windows desktop application for exact, step-by-step Gaussian and Gauss–Jordan elimination with rational arithmetic and OCR-assisted equation import."
+stack: ["Python", "PyMuPDF", "Tesseract OCR", "Windows Desktop"]
+links: ["https://github.com/V7-Awad/gauss-studio"]
+status: "Published"
+---
+
+## Exact rational solver and visual walkthrough
+
+**Gauss Studio** explores linear systems (`up to 20 equations and 20 variables`) on Windows 10+ using Python's `fractions.Fraction` throughout, eliminating floating-point rounding drift across every elementary row operation.
+
+- **Dual input modes**: Accepts linear equations directly (integers, decimals, fractions, unary signs, parentheses, and scalar multiplication) or direct entry in an augmented matrix grid.
+- **Inspectable elimination stages**: Tracks initial matrix setup, forward elimination, Row Echelon Form (REF), backward elimination, and Reduced Row Echelon Form (RREF) with selectable pivot strategies (first nonzero or largest absolute pivot) and step/auto-play navigation highlighting pivots, source rows, affected rows, and contradictions.
+- **Complete system classification**: Separates unique solutions, infinitely many solutions (parametric form), and inconsistent systems while reporting matrix rank, free variables, and homogeneous status, with toggleable fraction or decimal rendering and PDF walkthrough export.
+
+## PDF and OCR import pipeline
+
+Document ingestion supports both text-based PDFs and scanned documents or images (`PNG`, `JPG/JPEG`, `BMP`, `TIF/TIFF`):
+
+- **Text-based PDFs**: Extracted via PyMuPDF without OCR overhead.
+- **Scanned pages and images**: Processed asynchronously via Tesseract OCR (`pytesseract`) in a background worker with a 20-second per-page timeout, followed by an editable review dialog before populating the solver.
+
+## Packaging and verification
+
+Includes standalone single-file Windows packaging (`build_windows.ps1` producing `GaussianEliminationVisualizer.exe`) and a `pytest` suite wired to Windows CI.

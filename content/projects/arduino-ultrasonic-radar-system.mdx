@@ -1,0 +1,24 @@
+---
+title: "Arduino Ultrasonic Radar System"
+summary: "Arduino Uno/Nano proximity detector combining an HC-SR04 sensor, I2C 16×2 LCD readout, four-zone LED indicators, and a distance-mapped buzzer."
+stack: ["C++", "Arduino", "Embedded"]
+links: ["https://github.com/V7-Awad/Arduino-Ultrasonic-Radar-System"]
+status: "Published"
+---
+
+## System overview
+
+Built around `RadarSystem.ino` for **Arduino Uno / Nano**, this embedded proximity system samples ultrasonic echoes every `100ms` via an **HC-SR04** sensor (`D9` TRIG, `D10` ECHO) and surfaces range state across three outputs simultaneously: a `16×2` I2C LCD (`SDA → A4`, `SCL → A5`), four color-coded LEDs with `220Ω` resistors, and a passive buzzer (`D6`). Distance readings are also streamed to the Serial Monitor at `9600 baud`.
+
+## Proximity zone logic
+
+| Zone | Distance Range | LED Indicator | Buzzer Behavior |
+| --- | --- | --- | --- |
+| Danger | `1 – 50 cm` | Red (`D7`) | High pitch (`~2000 Hz`) |
+| Warning | `51 – 100 cm` | Yellow (`D5`) | Medium pitch |
+| Safe | `101 – 200 cm` | Green (`D4`) | Low pitch (`~300 Hz`) |
+| Idle | `> 200 cm` or no echo | White (`D3`) | Silent |
+
+## Hardware notes
+
+The firmware initializes `LiquidCrystal_I2C` using address `0x20` (`32`), so modules strapped to `0x27` or `0x3F` require updating the LCD constructor argument to match the hardware I2C address before upload.

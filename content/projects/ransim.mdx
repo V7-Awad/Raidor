@@ -1,0 +1,23 @@
+---
+title: "Ransomware Simulator"
+summary: "Academic C# WinForms simulator modeling ransomware locking and key-gated recovery inside a strictly isolated dummy directory."
+stack: ["C#", ".NET", "Windows Forms"]
+links: ["https://github.com/V7-Awad/RanSim"]
+status: "Published"
+---
+
+## Controlled simulation scope
+
+**Ransomware Simulator** is an educational Windows Forms desktop application built to demonstrate ransomware behavior, role-based access separation, and Object-Oriented Programming (OOP) principles safely.
+
+- **Isolated sandbox target**: Operates strictly on a self-created `C:\DummyData` folder populated with placeholder files (`salary_reports.txt`, `passwords.txt`), never touching real user or system files.
+- **Reversible encoding**: Uses reversible Base64 transformation (`EncryptFile()` / `DecryptFile()`) rather than destructive cryptography, tracking each file with a three-state `FileStatus` enum (`Safe`, `Encrypted`, `Corrupted`).
+
+## Object-oriented design
+
+| Component | OOP Concept | Responsibility |
+| --- | --- | --- |
+| `SecureFile` | Encapsulation & Exception Handling | Wraps file reads/writes in `try/catch` blocks, tracks status, and transitions cleanly on I/O failure |
+| `SystemUser` | Inheritance & Polymorphism | Abstract base hierarchy extended by `VictimUser` and `AdminUser` |
+| `VictimUser` / `AdminUser` | Role-Based Behavioral Dispatch | `VictimUser.ProcessFile()` returns access denied; `AdminUser.ProcessFile()` verifies the recovery key before calling `DecryptFile()` |
+| `Form1` | Live State Presentation | Updates a color-coded `DataGridView` (red on lock, green on recovery) from `List<SecureFile>` |
